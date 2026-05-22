@@ -74,7 +74,7 @@ async function buildExportRows() {
       platform: video.platform,
       platformVideoId: video.platformVideoId,
       url: video.url,
-      status: video.status,
+      status: analysis.status,
       groups: video.groupMemberships.map((membership) => membership.group.name).join("、"),
       publishedAt: formatDate(video.publishedAt?.toISOString() ?? null),
       latestSnapshotAt: formatDate(latest?.recordedAt.toISOString() ?? null),

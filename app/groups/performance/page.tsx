@@ -20,7 +20,8 @@ export default async function GroupPerformancePage() {
     return {
       id: video.id,
       title: video.title ?? video.platformVideoId,
-      status: video.status,
+      status: analysis.status,
+      statusKey: analysis.statusKey,
       groups: video.groupMemberships.map((membership) => membership.group),
       views: latest?.views ?? 0,
       interactions: analysis.interactions,
@@ -44,7 +45,7 @@ export default async function GroupPerformancePage() {
         averageViews: groupVideos.length ? totalViews / groupVideos.length : 0,
         totalInteractions,
         averageInteractionRate: groupVideos.length ? groupVideos.reduce((sum, video) => sum + video.interactionRate, 0) / groupVideos.length : 0,
-        hotCount: groupVideos.filter((video) => video.status === "爆款").length,
+        hotCount: groupVideos.filter((video) => video.statusKey === "hot").length,
         topVideoTitle: topVideo?.title ?? "",
         topVideoViews: topVideo?.views ?? 0
       };

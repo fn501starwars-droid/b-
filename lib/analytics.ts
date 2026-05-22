@@ -1,6 +1,6 @@
 import type { Video, VideoSnapshot } from "@prisma/client";
 import type { GrowthAnalysis, SnapshotInput, VideoStatus } from "@/lib/types";
-import { DEFAULT_DASHBOARD_CONFIG, type StatusRules } from "@/lib/settings";
+import { DEFAULT_DASHBOARD_CONFIG, type CustomStatusRule, type StatusCondition, type StatusRules } from "@/lib/settings";
 
 function value(input?: number | null) {
   return input ?? 0;
@@ -100,56 +100,38 @@ export function analyzeSnapshots(
   const views7d = findViewsNear(ordered, publishedAt, 24 * 7);
   const views30d = findViewsNear(ordered, publishedAt, 24 * 30);
 
-  let status: VideoStatus = "正常";
-  if (statusRules.hot.enabled && views >= statusRules.hot.absoluteViews) {
-    status = "爆款";
-  } else if (
-    statusRules.hot.enabled &&
-    views >= accountRecentAverageViews * statusRules.hot.averageViewsMultiplier &&
-    accountRecentAverageViews > 0
-  ) {
-    status = "爆款";
-  } else if (
-    statusRules.hot.enabled &&
-    views24h !== null &&
-    accountRecentAverageViews > 0 &&
-    views24h >= accountRecentAverageViews * statusRules.hot.views24hMultiplier
-  ) {
-    status = "爆款";
-  } else if (
-    statusRules.fastGrowth.enabled &&
-    ageHours <= statusRules.fastGrowth.hours &&
-    accountRecentAverageViews > 0 &&
-    hourlyViewGrowth >= accountRecentAverageViews / Math.max(1, statusRules.fastGrowth.hourlyAverageDivisor)
-  ) {
-    status = "快速增长";
-  } else if (
-    statusRules.weakStart.enabled &&
-    ageHours <= statusRules.weakStart.hours &&
-    accountRecentMedianViews > 0 &&
-    views < accountRecentMedianViews * statusRules.weakStart.medianRatio
-  ) {
-    status = "开局偏弱";
-  } else if (
-    statusRules.longTail.enabled &&
-    ageHours > statusRules.longTail.afterHours &&
-    hourlyViewGrowth >= statusRules.longTail.minHourlyViewGrowth
-  ) {
-    status = "长尾增长";
-  } else if (
-    statusRules.potential.enabled &&
-    (interactionRate > statusRules.potential.interactionRate ||
-      (accountRecentAverageInteractionRate > 0 &&
-        interactionRate >= accountRecentAverageInteractionRate * statusRules.potential.averageInteractionMultiplier))
-  ) {
-    status = "潜力视频";
-  } else if (
-    statusRules.lowPerformance.enabled &&
-    accountRecentAverageViews > 0 &&
-    views < accountRecentAverageViews * statusRules.lowPerformance.averageViewsRatio &&
-    ageHours > statusRules.lowPerformance.afterHours
-  ) {
-    status = "表现低于预期";
+  const conditionValues = {
+    views,
+    likes,
+    comments,
+    shares,
+    favorites,
+    coins,
+    danmaku,
+    interactions,
+    interactionRate,
+    likeRate: ratio(likes, views),
+    commentRate: ratio(comments, views),
+    favoriteRate: ratio(favorites, views),
+    viewGrowth,
+    hourlyViewGrowth,
+    hourlyInteractionGrowth,
+    views24h: views24h ?? 0,
+    views48h: views48h ?? 0,
+    views7d: views7d ?? 0,
+    views30d: views30d ?? 0,
+    ageHours,
+    accountRecentAverageViews,
+    accountRecentMedianViews,
+    accountRecentAverageInteractionRate
+  };
+
+  let statusKey: GrowthAnalysis["statusKey"] = "normal";
+  let status: VideoStatus = statusRules.normal.label;
+  const matchedRule = statusRules.customRules.find((rule) => matchesStatusRule(rule, conditionValues));
+  if (matchedRule) {
+    statusKey = matchedRule.id;
+    status = matchedRule.label;
   }
 
   const strengths: string[] = [];
@@ -162,7 +144,7 @@ export function analyzeSnapshots(
   if (views > 0 && ratio(comments, views) < 0.001) weaknesses.push("评论率偏低，争议点或讨论入口不足");
   if (viewGrowth <= 0 && ordered.length > 1) weaknesses.push("最近一次快照未出现新增播放");
 
-  const review = buildReview(status, {
+  const review = buildReview(status, statusKey, {
     views,
     views24h,
     hourlyViewGrowth,
@@ -173,6 +155,7 @@ export function analyzeSnapshots(
 
   return {
     status,
+    statusKey,
     interactions,
     interactionRate,
     likeRate: ratio(likes, views),
@@ -203,8 +186,28 @@ export function analyzeSnapshots(
   };
 }
 
+function matchesStatusRule(rule: CustomStatusRule, values: Record<string, number>) {
+  if (!rule.enabled || rule.conditions.length === 0) return false;
+  const results = rule.conditions.map((condition) => matchesCondition(condition, values));
+  return rule.match === "any" ? results.some(Boolean) : results.every(Boolean);
+}
+
+function matchesCondition(condition: StatusCondition, values: Record<string, number>) {
+  const left = values[condition.metric] ?? 0;
+  const targetMetricValue = values[condition.targetMetric] ?? 0;
+  if (condition.targetType === "metric" && targetMetricValue <= 0) return false;
+  const right = condition.targetType === "metric" ? targetMetricValue * condition.multiplier : condition.value;
+  if (condition.operator === ">") return left > right;
+  if (condition.operator === ">=") return left >= right;
+  if (condition.operator === "<") return left < right;
+  if (condition.operator === "<=") return left <= right;
+  if (condition.operator === "!=") return left !== right;
+  return left === right;
+}
+
 function buildReview(
   status: VideoStatus,
+  statusKey: GrowthAnalysis["statusKey"],
   data: {
     views: number;
     views24h: number | null;
@@ -225,7 +228,7 @@ function buildReview(
   if (data.strengths.length) lines.push(`优势：${data.strengths.join("；")}。`);
   if (data.weaknesses.length) lines.push(`短板：${data.weaknesses.join("；")}。`);
   lines.push(
-    status === "爆款" || status === "快速增长"
+    statusKey === "hot" || statusKey === "fastGrowth"
       ? "建议及时追加相关动态、置顶评论，并准备续集或切片。"
       : "建议继续观察下一次快照，并补充选题方向、标题风格等人工标签。"
   );

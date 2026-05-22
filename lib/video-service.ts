@@ -148,7 +148,7 @@ async function refreshStatus(videoId: string) {
     data: { status: analysis.status }
   });
 
-  if (["爆款", "快速增长", "开局偏弱", "表现低于预期"].includes(analysis.status)) {
+  if (["hot", "fastGrowth", "weakStart", "lowPerformance"].includes(analysis.statusKey)) {
     const existing = await prisma.alert.findFirst({
       where: {
         videoId: video.id,
@@ -163,7 +163,7 @@ async function refreshStatus(videoId: string) {
           alertType: analysis.status,
           title: `${analysis.status}：${video.title ?? "未命名视频"}`,
           message: analysis.review.join("\n"),
-          level: analysis.status === "爆款" ? "high" : "medium"
+          level: analysis.statusKey === "hot" ? "high" : "medium"
         }
       });
     }

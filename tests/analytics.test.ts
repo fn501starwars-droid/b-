@@ -5,6 +5,8 @@ import { getMetricValue } from "@/lib/metric-values";
 import { titleMatchGroupIds } from "@/lib/groups";
 import { getNextQuarterHourRunAt } from "@/lib/auto-update-service";
 import { ATLAS_COUNTRY_PRESETS, matchAtlasCountryCodes } from "@/lib/atlas";
+import { extractKeywords, normalizeBlockedWords, parseAnalyzerCsv, resolveCommentArtifactPath, summarizeComments } from "@/lib/comment-analysis";
+import { BilibiliParser } from "@/lib/platforms/bilibili";
 
 describe("analytics", () => {
   it("handles empty snapshots safely", () => {
@@ -60,10 +62,76 @@ describe("analytics", () => {
       0,
       {
         ...DEFAULT_DASHBOARD_CONFIG.statusRules,
-        hot: { ...DEFAULT_DASHBOARD_CONFIG.statusRules.hot, enabled: false }
+        customRules: DEFAULT_DASHBOARD_CONFIG.statusRules.customRules.map((rule) => (rule.id === "hot" ? { ...rule, enabled: false } : rule))
       }
     );
     expect(analysis.status).not.toBe("爆款");
+  });
+
+  it("uses custom status names from settings", () => {
+    const config = normalizeDashboardConfig({
+      statusRules: {
+        ...DEFAULT_DASHBOARD_CONFIG.statusRules,
+        customRules: DEFAULT_DASHBOARD_CONFIG.statusRules.customRules.map((rule) => (rule.id === "hot" ? { ...rule, label: "超级起飞" } : rule)),
+        normal: { label: "平稳观察" }
+      }
+    });
+    const analysis = analyzeSnapshots(
+      { publishedAt: new Date() },
+      [{ recordedAt: new Date(), views: 100000, likes: 1, comments: 0, shares: 0, favorites: 0, coins: 0, danmaku: 0 }],
+      0,
+      0,
+      0,
+      config.statusRules
+    );
+    expect(analysis.status).toBe("超级起飞");
+    expect(analysis.statusKey).toBe("hot");
+  });
+
+  it("matches fully custom status rules", () => {
+    const config = normalizeDashboardConfig({
+      statusRules: {
+        ...DEFAULT_DASHBOARD_CONFIG.statusRules,
+        customRules: [
+          {
+            id: "status_deep_engagement",
+            label: "深度互动",
+            enabled: true,
+            match: "all",
+            conditions: [
+              {
+                id: "condition_interaction",
+                metric: "interactionRate",
+                operator: ">=",
+                targetType: "number",
+                value: 0.12,
+                targetMetric: "views",
+                multiplier: 1
+              },
+              {
+                id: "condition_views",
+                metric: "views",
+                operator: ">=",
+                targetType: "number",
+                value: 1000,
+                targetMetric: "views",
+                multiplier: 1
+              }
+            ]
+          }
+        ]
+      }
+    });
+    const analysis = analyzeSnapshots(
+      { publishedAt: new Date() },
+      [{ recordedAt: new Date(), views: 1000, likes: 100, comments: 20, shares: 0, favorites: 0, coins: 0, danmaku: 0 }],
+      0,
+      0,
+      0,
+      config.statusRules
+    );
+    expect(analysis.status).toBe("深度互动");
+    expect(analysis.statusKey).toBe("status_deep_engagement");
   });
 
   it("calculates custom metric formulas safely", () => {
@@ -172,7 +240,7 @@ describe("analytics", () => {
           sortDirection: "desc"
         }
       ],
-      homepageVisuals: ["topViews", "unknown", "topViews", "metricMatrix"],
+      homepageVisuals: ["topViews", "unknown" as never, "topViews", "metricMatrix"],
       homepageCustomVisualIds: ["visual_keep", "missing", "visual_keep"]
     });
     expect(config.homepageVisuals).toEqual(["topViews", "metricMatrix"]);
@@ -181,5 +249,114 @@ describe("analytics", () => {
     expect(config.customVisuals.find((visual) => visual.id === "visual_legacy")?.dataMode).toBe("history");
     expect(normalizeDashboardConfig({}).homepageVisuals).toEqual(HOMEPAGE_VISUAL_DEFINITIONS.map((visual) => visual.key));
     expect(normalizeDashboardConfig({ homepageVisuals: [] }).homepageVisuals).toEqual([]);
+  });
+
+  it("parses Bilibili comment fields with safe defaults", () => {
+    const comment = (BilibiliParser as unknown as { parseCommentItem: (item: unknown, bvid: string, oid: string) => unknown }).parseCommentItem(
+      {
+        rpid: 123,
+        mid: 456,
+        ctime: 1767225600,
+        like: 9,
+        member: { uname: "测试用户", sex: "未知", level_info: { current_level: 8 } },
+        content: { message: "这条评论很有信息量" },
+        reply_control: { location: "IP属地：上海" }
+      },
+      "BV1234567890",
+      "987"
+    ) as {
+      rpid: string;
+      oid: string;
+      bvid: string;
+      sex: string;
+      level: number;
+      location: string;
+      ctime: string;
+    };
+
+    expect(comment.rpid).toBe("123");
+    expect(comment.oid).toBe("987");
+    expect(comment.bvid).toBe("BV1234567890");
+    expect(comment.sex).toBe("保密");
+    expect(comment.level).toBe(6);
+    expect(comment.location).toBe("上海");
+    expect(comment.ctime).toBe("2026-01-01T00:00:00.000Z");
+  });
+
+  it("skips empty Bilibili comments", () => {
+    const comment = (BilibiliParser as unknown as { parseCommentItem: (item: unknown, bvid: string, oid: string) => unknown }).parseCommentItem(
+      { rpid: 1, content: { message: "   " } },
+      "BV1234567890",
+      "987"
+    );
+    expect(comment).toBeNull();
+  });
+
+  it("extracts useful comment keywords", () => {
+    const keywords = extractKeywords(["中国铁路真的很强，铁路合作继续推进", "AI 2026 数据分析很好用", "让我双休的人之前说是这样啊吧"]);
+    expect(keywords).toEqual(expect.arrayContaining([{ word: "铁路", count: 2 }, { word: "ai", count: 1 }, { word: "2026", count: 1 }]));
+    expect(keywords.some((item) => item.word === "真的")).toBe(false);
+    expect(keywords.some((item) => ["让我", "双休", "的人", "之前", "说是", "啊吧"].includes(item.word))).toBe(false);
+  });
+
+  it("normalizes and applies blocked comment keywords", () => {
+    expect(normalizeBlockedWords("AI，铁路\n铁路  2026")).toBe("ai\n铁路\n2026");
+    const keywords = extractKeywords(["中国铁路继续推进", "AI 2026 数据分析很好用"], 30, ["铁路", "ai"]);
+    expect(keywords.some((item) => item.word === "铁路" || item.word === "ai")).toBe(false);
+    expect(keywords).toEqual(expect.arrayContaining([{ word: "2026", count: 1 }]));
+  });
+
+  it("summarizes comments by region, user profile, and likes", () => {
+    const summary = summarizeComments([
+      { content: "第一条", mid: "1", sex: "男", level: 5, location: "北京", likes: 3 },
+      { content: "第二条", mid: "1", sex: "男", level: 5, location: "北京", likes: 2 },
+      { content: "第三条", mid: "2", sex: "女", level: 3, location: "IP属地：上海", likes: 7 }
+    ]);
+
+    expect(summary.totalComments).toBe(3);
+    expect(summary.uniqueUsers).toBe(2);
+    expect(summary.totalLikes).toBe(12);
+    expect(summary.locations[0]).toEqual({ location: "北京", comments: 2, users: 1, likes: 5 });
+    expect(summary.locations[1]).toEqual({ location: "上海", comments: 1, users: 1, likes: 7 });
+    expect(summary.sexes).toEqual([
+      { sex: "男", count: 2 },
+      { sex: "女", count: 1 },
+      { sex: "保密", count: 0 }
+    ]);
+    expect(summary.levels.find((item) => item.level === 5)?.count).toBe(2);
+  });
+
+  it("parses original analyzer CSV fields", () => {
+    const csv = [
+      "bvid,upname,sex,content,pictures,rpid,oid,mid,parent,fans_grade,ctime,like,following,level,location",
+      'BV1,用户A,未知,"带,逗号的评论",,123,456,789,0,0,1767225600,9,false,8,IP属地：上海',
+      'BV1,用户B,女,回复内容,,124,456,790,123,0,1767225601,2,false,4,北京'
+    ].join("\n");
+
+    const comments = parseAnalyzerCsv(csv);
+    expect(comments).toHaveLength(2);
+    expect(comments[0]).toMatchObject({
+      bvid: "BV1",
+      username: "用户A",
+      sex: "保密",
+      content: "带,逗号的评论",
+      rpid: "123",
+      oid: "456",
+      mid: "789",
+      parentRpid: null,
+      isReply: false,
+      likes: 9,
+      level: 6,
+      location: "上海"
+    });
+    expect(comments[1].parentRpid).toBe("123");
+    expect(comments[1].isReply).toBe(true);
+  });
+
+  it("keeps comment artifacts inside the run directory", () => {
+    const root = "/tmp/comment-analysis/run";
+    expect(resolveCommentArtifactPath(root, ["BV1.html"])).toBe("/tmp/comment-analysis/run/BV1.html");
+    expect(resolveCommentArtifactPath(root, ["..", "secret.txt"])).toBeNull();
+    expect(resolveCommentArtifactPath(root, ["nested/file.html"])).toBeNull();
   });
 });

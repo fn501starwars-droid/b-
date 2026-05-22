@@ -32,7 +32,7 @@ export default async function VisualizationsPage() {
       id: video.id,
       title: video.title ?? video.platformVideoId,
       author: video.author ?? "未知作者",
-      status: video.status,
+      status: analysis.status,
       platform: video.platform,
       publishedAt: video.publishedAt?.toISOString() ?? null,
       topicDirection: video.topicDirection,

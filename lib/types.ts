@@ -39,10 +39,11 @@ export type SnapshotInput = {
   recordedAt: Date;
 };
 
-export type VideoStatus = "正常" | "潜力视频" | "快速增长" | "爆款" | "长尾增长" | "表现低于预期" | "开局偏弱";
+export type VideoStatus = string;
 
 export type GrowthAnalysis = {
   status: VideoStatus;
+  statusKey: string;
   interactions: number;
   interactionRate: number;
   likeRate: number;

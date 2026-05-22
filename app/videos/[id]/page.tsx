@@ -11,6 +11,7 @@ import { listGroups } from "@/lib/groups";
 import CoverImage from "@/components/cover-image";
 import GroupBadges from "@/components/group-badges";
 import VideoGroupEditor from "@/components/video-group-editor";
+import CommentAnalysisPanel from "@/components/comment-analysis-panel";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +44,7 @@ export default async function VideoDetailPage({ params }: { params: { id: string
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded bg-bilibili/10 px-2 py-1 text-xs font-medium text-bilibili">B站</span>
-            <span className="rounded bg-paper px-2 py-1 text-xs text-muted">{video.status}</span>
+            <span className="rounded bg-paper px-2 py-1 text-xs text-muted">{analysis.status}</span>
           </div>
           <h1 className="mt-3 text-2xl font-semibold">{video.title ?? video.platformVideoId}</h1>
           <div className="mt-3">
@@ -118,6 +119,8 @@ export default async function VideoDetailPage({ params }: { params: { id: string
           />
         </div>
       </section>
+
+      <CommentAnalysisPanel videoId={video.id} />
 
       <section className="grid gap-5 md:grid-cols-[1fr_1fr]">
         <div className="rounded border border-line bg-white p-5">

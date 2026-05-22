@@ -26,6 +26,57 @@ type BilibiliViewResponse = {
   };
 };
 
+type BilibiliReplyItem = {
+  rpid?: number | string;
+  oid?: number | string;
+  mid?: number | string;
+  parent?: number | string;
+  root?: number | string;
+  rcount?: number;
+  ctime?: number;
+  like?: number;
+  fansgrade?: number;
+  member?: {
+    uname?: string;
+    sex?: string;
+    level_info?: {
+      current_level?: number;
+    };
+  };
+  content?: {
+    message?: string;
+  };
+  reply_control?: {
+    location?: string;
+    following?: boolean;
+  };
+  replies?: BilibiliReplyItem[] | null;
+};
+
+type BilibiliReplyResponse = {
+  code: number;
+  message?: string;
+  data?: {
+    replies?: BilibiliReplyItem[] | null;
+    top_replies?: BilibiliReplyItem[] | null;
+    cursor?: {
+      is_end?: boolean;
+      all_count?: number;
+      name?: string;
+      mode?: number;
+      pagination_reply?: {
+        next_offset?: string;
+      };
+    };
+    page?: {
+      count?: number;
+      num?: number;
+      size?: number;
+    };
+    count?: number;
+  };
+};
+
 type BilibiliSpaceArchiveResponse = {
   code: number;
   message: string;
@@ -141,6 +192,40 @@ export type BilibiliSpaceVideo = {
   durationSeconds?: number;
 };
 
+export type BilibiliCommentSortOrder = "time" | "like" | "reply";
+
+export type BilibiliCommentTarget = {
+  aid: string;
+  bvid: string;
+  title?: string;
+  commentCount: number;
+};
+
+export type BilibiliCommentFetchResult = {
+  totalCount: number;
+  comments: BilibiliComment[];
+  limitedBySelection: boolean;
+  rootLimitedBySelection: boolean;
+  rootCommentCount: number;
+  modeName?: string;
+};
+
+export type BilibiliComment = {
+  rpid: string;
+  parentRpid?: string;
+  isReply: boolean;
+  oid: string;
+  bvid: string;
+  content: string;
+  username?: string;
+  mid?: string;
+  sex: string;
+  level: number;
+  location: string;
+  likes: number;
+  ctime?: string;
+};
+
 export type BilibiliFollowerMetrics = {
   platform: "bilibili";
   accountId: string;
@@ -225,6 +310,10 @@ function isRateLimitedPayload(payload: { code?: number; message?: string }) {
   return payload.code === -412 || payload.message?.includes("请求过于频繁");
 }
 
+function isLoginRequiredPayload(payload: { code?: number; message?: string }) {
+  return payload.code === -101 || payload.code === -102 || payload.message?.includes("账号") || payload.message?.includes("登录");
+}
+
 function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -249,6 +338,10 @@ export class BilibiliParser {
 
   static setCookie(cookie?: string) {
     configuredCookie = cookie?.trim() ?? "";
+  }
+
+  static hasCookie() {
+    return configuredCookie.length > 0;
   }
 
   static detect(url: string) {
@@ -322,6 +415,112 @@ export class BilibiliParser {
       danmaku: data.stat?.danmaku,
       collectedAt: new Date().toISOString(),
       rawData: payload
+    };
+  }
+
+  static async getVideoCommentTarget(url: string): Promise<BilibiliCommentTarget> {
+    const id = this.extractVideoId(url);
+    const params = new URLSearchParams(id.bvid ? { bvid: id.bvid } : { aid: id.aid ?? "" });
+    const endpoint = `https://api.bilibili.com/x/web-interface/view?${params.toString()}`;
+    const response = await fetchWithTimeout(endpoint, {
+      headers: {
+        "user-agent": process.env.BILIBILI_USER_AGENT ?? BROWSER_USER_AGENT,
+        "accept-language": "zh-CN,zh;q=0.9,en;q=0.8",
+        referer: "https://www.bilibili.com",
+        ...(configuredCookie ? { cookie: configuredCookie } : {})
+      },
+      cache: "no-store"
+    });
+    if (!response.ok) throw new Error(`B站视频信息请求失败：${response.status}`);
+    const payload = (await response.json()) as BilibiliViewResponse;
+    if (payload.code !== 0 || !payload.data?.aid) {
+      throw new Error(payload.message || "B站未返回视频评论区 ID");
+    }
+    return {
+      aid: String(payload.data.aid),
+      bvid: payload.data.bvid || id.bvid || `av${payload.data.aid}`,
+      title: payload.data.title,
+      commentCount: payload.data.stat?.reply ?? 0
+    };
+  }
+
+  static async fetchVideoComments(
+    target: BilibiliCommentTarget,
+    options: {
+      limit?: number;
+      sortOrder?: BilibiliCommentSortOrder;
+      pageDelayMs?: number;
+      emptyPageRetries?: number;
+      onProgress?: (message: string, fetchedCount: number, totalCount: number) => Promise<void> | void;
+    } = {}
+  ): Promise<BilibiliCommentFetchResult> {
+    if (!this.hasCookie()) {
+      throw new Error("评论分析需要使用你的 B站 Cookie。请先在设置页粘贴并保存 Cookie。");
+    }
+    const limit = Math.max(1, options.limit ?? 1000);
+    const pageDelayMs = Math.max(options.pageDelayMs ?? 1200, 0);
+    const emptyPageRetries = Math.max(options.emptyPageRetries ?? 2, 0);
+    const comments: BilibiliComment[] = [];
+    const seen = new Set<string>();
+    let page = 1;
+    let offset = "";
+    let totalCount = target.commentCount;
+    let reachedEnd = false;
+    let consecutiveEmptyPages = 0;
+    let modeName = "";
+    const referer = `https://www.bilibili.com/video/${target.bvid}`;
+    let rootLimitedBySelection = false;
+    let rootCommentCount = 0;
+
+    while (comments.length < limit && !reachedEnd) {
+      const payload = await this.fetchCommentPage(target.aid, page, options.sortOrder ?? "time", offset, referer);
+      if (isRateLimitedPayload(payload)) {
+        throw new Error("B站评论接口请求过于频繁，请稍后再试。");
+      }
+      if (isLoginRequiredPayload(payload)) {
+        throw new Error("B站评论接口需要有效 Cookie，请先在设置里更新 B站 Cookie。");
+      }
+      if (payload.code !== 0 || !payload.data) {
+        throw new Error(payload.message || "B站未返回评论数据");
+      }
+
+      const replies = payload.data.replies ?? [];
+      const topReplies = payload.data.top_replies ?? [];
+      totalCount = payload.data.page?.count ?? payload.data.cursor?.all_count ?? payload.data.count ?? totalCount;
+      modeName = payload.data.cursor?.name ?? modeName;
+      rootCommentCount += replies.filter((item) => item.rpid != null).length;
+      if ((payload.data.cursor?.is_end === true || !payload.data.cursor?.pagination_reply?.next_offset) && totalCount > rootCommentCount && replies.length > 0 && replies.length < 20) {
+        rootLimitedBySelection = true;
+      }
+      await this.collectCommentItems({
+        items: [...replies, ...topReplies],
+        target,
+        comments,
+        seen,
+        limit,
+        referer,
+        pageDelayMs,
+        onProgress: options.onProgress
+      });
+
+      await options.onProgress?.(`已读取 ${comments.length}/${Math.min(totalCount || limit, limit)} 条评论`, comments.length, totalCount);
+      const nextOffset = payload.data.cursor?.pagination_reply?.next_offset ?? "";
+      consecutiveEmptyPages = replies.length === 0 ? consecutiveEmptyPages + 1 : 0;
+      reachedEnd = payload.data.cursor?.is_end === true || consecutiveEmptyPages > emptyPageRetries || (page > 1 && replies.length > 0 && replies.length < 20 && !nextOffset);
+      offset = nextOffset;
+      page += 1;
+      if (!reachedEnd && comments.length < limit && pageDelayMs > 0) {
+        await wait(pageDelayMs);
+      }
+    }
+
+    return {
+      totalCount,
+      comments,
+      limitedBySelection: totalCount > comments.length && comments.length > 0 && comments.length < Math.min(limit, 20) && reachedEnd,
+      rootLimitedBySelection,
+      rootCommentCount,
+      modeName
     };
   }
 
@@ -448,6 +647,173 @@ export class BilibiliParser {
       .join("&");
     const wRid = crypto.createHash("md5").update(query + mixinKey).digest("hex");
     return `${query}&w_rid=${wRid}`;
+  }
+
+  private static commentSortCode(sortOrder: BilibiliCommentSortOrder) {
+    if (sortOrder === "like") return "1";
+    if (sortOrder === "reply") return "2";
+    return "0";
+  }
+
+  private static commentWbiMode(sortOrder: BilibiliCommentSortOrder) {
+    if (sortOrder === "time") return "2";
+    return "3";
+  }
+
+  private static async fetchCommentPage(oid: string, page: number, sortOrder: BilibiliCommentSortOrder, offset: string, referer = "https://www.bilibili.com") {
+    const classicParams = new URLSearchParams({
+      oid,
+      type: "1",
+      pn: String(page),
+      ps: "20",
+      sort: this.commentSortCode(sortOrder)
+    });
+    const classicEndpoint = `https://api.bilibili.com/x/v2/reply?${classicParams.toString()}`;
+
+    try {
+      const classicResponse = await fetchWithTimeout(classicEndpoint, {
+        headers: biliHeaders(referer),
+        cache: "no-store"
+      });
+      if (classicResponse.ok) {
+        const payload = (await classicResponse.json()) as BilibiliReplyResponse;
+        const replies = payload.data?.replies ?? [];
+        if (payload.code === 0 && payload.data && replies.length > 0) return payload;
+        if (isRateLimitedPayload(payload) || isLoginRequiredPayload(payload)) return payload;
+      }
+    } catch {
+      // Try the signed WBI endpoint below.
+    }
+
+    const pagination = offset ? JSON.stringify({ offset }) : JSON.stringify({ offset: "" });
+    const signedQuery = await this.signWbiParams({
+      oid,
+      type: "1",
+      mode: this.commentWbiMode(sortOrder),
+      plat: "1",
+      web_location: "1315875",
+      pagination_str: pagination
+    });
+    const wbiEndpoint = `https://api.bilibili.com/x/v2/reply/wbi/main?${signedQuery}`;
+    const wbiResponse = await fetchWithTimeout(wbiEndpoint, {
+      headers: biliHeaders(referer),
+      cache: "no-store"
+    });
+    if (!wbiResponse.ok) {
+      throw new Error(`B站评论接口请求失败：${wbiResponse.status}`);
+    }
+    return (await wbiResponse.json()) as BilibiliReplyResponse;
+  }
+
+  private static async collectCommentItems({
+    items,
+    target,
+    comments,
+    seen,
+    limit,
+    referer,
+    pageDelayMs,
+    onProgress
+  }: {
+    items: BilibiliReplyItem[];
+    target: BilibiliCommentTarget;
+    comments: BilibiliComment[];
+    seen: Set<string>;
+    limit: number;
+    referer: string;
+    pageDelayMs: number;
+    onProgress?: (message: string, fetchedCount: number, totalCount: number) => Promise<void> | void;
+  }) {
+    for (const item of items) {
+      if (comments.length >= limit) break;
+      const parsed = this.parseCommentItem(item, target.bvid, target.aid);
+      if (parsed && !seen.has(parsed.rpid)) {
+        seen.add(parsed.rpid);
+        comments.push(parsed);
+      }
+
+      const inlineReplies = item.replies ?? [];
+      for (const reply of inlineReplies) {
+        if (comments.length >= limit) break;
+        const child = this.parseCommentItem(reply, target.bvid, target.aid, parsed?.rpid);
+        if (child && !seen.has(child.rpid)) {
+          seen.add(child.rpid);
+          comments.push(child);
+        }
+      }
+
+      const inlineCount = inlineReplies.length;
+      const replyCount = Math.max(item.rcount ?? 0, 0);
+      if (parsed?.rpid && replyCount > inlineCount && comments.length < limit) {
+        await onProgress?.(`正在补抓 ${parsed.rpid} 的子评论`, comments.length, target.commentCount);
+        const subReplies = await this.fetchSubComments(target.aid, parsed.rpid, target.bvid, limit - comments.length, referer, pageDelayMs);
+        for (const reply of subReplies) {
+          if (comments.length >= limit) break;
+          const child = this.parseCommentItem(reply, target.bvid, target.aid, parsed.rpid);
+          if (child && !seen.has(child.rpid)) {
+            seen.add(child.rpid);
+            comments.push(child);
+          }
+        }
+      }
+    }
+  }
+
+  private static async fetchSubComments(oid: string, rootRpid: string, bvid: string, limit: number, referer: string, pageDelayMs: number) {
+    const replies: BilibiliReplyItem[] = [];
+    for (let page = 1; replies.length < limit; page += 1) {
+      const params = new URLSearchParams({
+        oid,
+        type: "1",
+        root: rootRpid,
+        ps: "20",
+        pn: String(page)
+      });
+      const endpoint = `https://api.bilibili.com/x/v2/reply/reply?${params.toString()}`;
+      const response = await fetchWithTimeout(endpoint, {
+        headers: biliHeaders(referer || `https://www.bilibili.com/video/${bvid}`),
+        cache: "no-store"
+      });
+      if (!response.ok) break;
+      const payload = (await response.json()) as BilibiliReplyResponse;
+      if (payload.code !== 0) break;
+      const pageReplies = payload.data?.replies ?? [];
+      if (pageReplies.length === 0) break;
+      replies.push(...pageReplies);
+      if (pageDelayMs > 0 && replies.length < limit) await wait(pageDelayMs);
+    }
+    return replies.slice(0, limit);
+  }
+
+  private static parseCommentItem(item: BilibiliReplyItem, bvid: string, fallbackOid: string, fallbackParentRpid?: string): BilibiliComment | null {
+    const rpid = item.rpid == null ? "" : String(item.rpid);
+    const content = item.content?.message?.trim() ?? "";
+    if (!rpid || !content) return null;
+    const rawLocation = item.reply_control?.location?.trim() ?? "";
+    const location = rawLocation.replace(/^IP属地[:：]\s*/, "").trim();
+    const ctime = typeof item.ctime === "number" && item.ctime > 0 ? new Date(item.ctime * 1000).toISOString() : undefined;
+    const parentRpid =
+      fallbackParentRpid ??
+      (item.parent != null && String(item.parent) !== "0"
+        ? String(item.parent)
+        : item.root != null && String(item.root) !== "0" && String(item.root) !== rpid
+          ? String(item.root)
+          : undefined);
+    return {
+      rpid,
+      parentRpid,
+      isReply: Boolean(parentRpid),
+      oid: item.oid == null ? fallbackOid : String(item.oid),
+      bvid,
+      content,
+      username: item.member?.uname?.trim() || undefined,
+      mid: item.mid == null ? undefined : String(item.mid),
+      sex: item.member?.sex && ["男", "女", "保密"].includes(item.member.sex) ? item.member.sex : "保密",
+      level: Math.max(0, Math.min(item.member?.level_info?.current_level ?? 0, 6)),
+      location: location || "未知",
+      likes: Math.max(0, item.like ?? 0),
+      ctime
+    };
   }
 
   private static async fetchSpaceArchivePage(mid: string, page: number, pageSize: number) {

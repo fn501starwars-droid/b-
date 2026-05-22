@@ -24,22 +24,6 @@ export default async function DashboardPage() {
   const followerMonitor = await getFollowerMonitorData();
   const [atlasData, atlasGeoFeatures] = await Promise.all([getAtlasData(), readAtlasGeoFeatures()]);
   const metricDefinitions = getMetricDefinitions(config);
-  const totals = videos.reduce(
-    (acc, video) => {
-      const snapshot = video.snapshots[0];
-      acc.views += snapshot?.views ?? 0;
-      acc.interactions +=
-        (snapshot?.likes ?? 0) +
-        (snapshot?.comments ?? 0) +
-        (snapshot?.shares ?? 0) +
-        (snapshot?.favorites ?? 0) +
-        (snapshot?.coins ?? 0) +
-        (snapshot?.danmaku ?? 0);
-      if (video.status === "爆款") acc.hot += 1;
-      return acc;
-    },
-    { views: 0, interactions: 0, hot: 0 }
-  );
   const dashboardVideos = videos.map((video) => {
     const snapshots = video.snapshots
       .slice()
@@ -60,7 +44,8 @@ export default async function DashboardPage() {
       id: video.id,
       title: video.title ?? video.platformVideoId,
       author: video.author ?? "未知作者",
-      status: video.status,
+      status: analysis.status,
+      statusKey: analysis.statusKey,
       platform: video.platform,
       publishedAt: video.publishedAt?.toISOString() ?? null,
       topicDirection: video.topicDirection,
@@ -81,6 +66,15 @@ export default async function DashboardPage() {
       snapshots: historyMetrics
     };
   });
+  const totals = dashboardVideos.reduce(
+    (acc, video) => {
+      acc.views += video.views;
+      acc.interactions += video.interactions;
+      if (video.statusKey === "hot") acc.hot += 1;
+      return acc;
+    },
+    { views: 0, interactions: 0, hot: 0 }
+  );
   const homepageCustomVisualMap = new Map(config.customVisuals.filter((visual) => config.homepageCustomVisualIds.includes(visual.id)).map((visual) => [visual.id, visual]));
   const followerLatest = followerMonitor.latest
     ? {
@@ -161,6 +155,7 @@ export default async function DashboardPage() {
     </div>
   );
 }
+
 
 async function readAtlasGeoFeatures() {
   try {

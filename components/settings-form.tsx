@@ -1,9 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import type { CustomMetricDefinition, DashboardConfig, MetricDefinition, MetricKey, StatusRules } from "@/lib/settings";
+import {
+  STATUS_CONDITION_METRICS,
+  type CustomMetricDefinition,
+  type CustomStatusRule,
+  type DashboardConfig,
+  type MetricDefinition,
+  type MetricKey,
+  type StatusCondition,
+  type StatusConditionOperator,
+  type StatusRules
+} from "@/lib/settings";
 
 export default function SettingsForm({ config, metrics }: { config: DashboardConfig; metrics: MetricDefinition[] }) {
   const router = useRouter();
@@ -26,6 +35,85 @@ export default function SettingsForm({ config, metrics }: { config: DashboardCon
     setStatusRules((current) => ({
       ...current,
       [key]: { ...current[key], ...values }
+    }));
+  }
+
+  function addStatusRule() {
+    const id = `status_${Date.now()}`;
+    setStatusRules((current) => ({
+      ...current,
+      customRules: [
+        ...current.customRules,
+        {
+          id,
+          label: "新视频状态",
+          enabled: true,
+          match: "all",
+          conditions: [newStatusCondition()]
+        }
+      ]
+    }));
+  }
+
+  function updateStatusRule(id: string, values: Partial<CustomStatusRule>) {
+    setStatusRules((current) => ({
+      ...current,
+      customRules: current.customRules.map((rule) => (rule.id === id ? { ...rule, ...values } : rule))
+    }));
+  }
+
+  function removeStatusRule(id: string) {
+    setStatusRules((current) => ({
+      ...current,
+      customRules: current.customRules.filter((rule) => rule.id !== id)
+    }));
+  }
+
+  function moveStatusRule(id: string, direction: -1 | 1) {
+    setStatusRules((current) => {
+      const index = current.customRules.findIndex((rule) => rule.id === id);
+      const target = index + direction;
+      if (index < 0 || target < 0 || target >= current.customRules.length) return current;
+      const next = [...current.customRules];
+      [next[index], next[target]] = [next[target], next[index]];
+      return { ...current, customRules: next };
+    });
+  }
+
+  function addStatusCondition(ruleId: string) {
+    setStatusRules((current) => ({
+      ...current,
+      customRules: current.customRules.map((rule) =>
+        rule.id === ruleId ? { ...rule, conditions: [...rule.conditions, newStatusCondition()] } : rule
+      )
+    }));
+  }
+
+  function updateStatusCondition(ruleId: string, conditionId: string, values: Partial<StatusCondition>) {
+    setStatusRules((current) => ({
+      ...current,
+      customRules: current.customRules.map((rule) =>
+        rule.id === ruleId
+          ? {
+              ...rule,
+              conditions: rule.conditions.map((condition) => (condition.id === conditionId ? { ...condition, ...values } : condition))
+            }
+          : rule
+      )
+    }));
+  }
+
+  function removeStatusCondition(ruleId: string, conditionId: string) {
+    setStatusRules((current) => ({
+      ...current,
+      customRules: current.customRules.map((rule) =>
+        rule.id === ruleId
+          ? {
+              ...rule,
+              conditions: rule.conditions.filter((condition) => condition.id !== conditionId)
+            }
+          : rule
+      )
     }));
   }
 
@@ -175,118 +263,42 @@ export default function SettingsForm({ config, metrics }: { config: DashboardCon
       </section>
 
       <section className="rounded border border-line bg-white p-5">
-        <h2 className="font-semibold">自定义每一种状态</h2>
-        <p className="mt-2 text-sm text-muted">系统会按从上到下的优先级判断状态。关闭某个状态后，视频不会再自动命中它。</p>
-        <div className="mt-5 grid gap-4 lg:grid-cols-2">
-          <StatusRuleCard
-            title="爆款"
-            description="优先级最高。满足任意一个播放量条件就会标记为爆款。"
-            enabled={statusRules.hot.enabled}
-            onEnabledChange={(enabled) => updateRule("hot", { enabled })}
-          >
-            <NumberField label="绝对播放量达到" value={statusRules.hot.absoluteViews} onChange={(value) => updateRule("hot", { absoluteViews: value })} suffix="播放" />
-            <NumberField
-              label="播放量达到近30条均值"
-              value={statusRules.hot.averageViewsMultiplier}
-              onChange={(value) => updateRule("hot", { averageViewsMultiplier: value })}
-              suffix="倍"
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="font-semibold">视频状态判断工具</h2>
+            <p className="mt-2 text-sm leading-6 text-muted">
+              从上到下依次判断，先命中的状态会生效。你可以新增任意状态，并用多个条件组合出自己的判断标准。
+            </p>
+          </div>
+          <button type="button" onClick={addStatusRule} className="inline-flex h-9 items-center rounded bg-bilibili px-3 text-sm font-medium text-white">
+            新增状态
+          </button>
+        </div>
+        <div className="mt-5 space-y-4">
+          {statusRules.customRules.map((rule, index) => (
+            <StatusRuleBuilder
+              key={rule.id}
+              rule={rule}
+              index={index}
+              isFirst={index === 0}
+              isLast={index === statusRules.customRules.length - 1}
+              onUpdate={(values) => updateStatusRule(rule.id, values)}
+              onRemove={() => removeStatusRule(rule.id)}
+              onMove={(direction) => moveStatusRule(rule.id, direction)}
+              onAddCondition={() => addStatusCondition(rule.id)}
+              onUpdateCondition={(conditionId, values) => updateStatusCondition(rule.id, conditionId, values)}
+              onRemoveCondition={(conditionId) => removeStatusCondition(rule.id, conditionId)}
             />
-            <NumberField
-              label="24小时播放达到近30条均值"
-              value={statusRules.hot.views24hMultiplier}
-              onChange={(value) => updateRule("hot", { views24hMultiplier: value })}
-              suffix="倍"
-            />
-          </StatusRuleCard>
-
-          <StatusRuleCard
-            title="快速增长"
-            description="适合识别早期突然起量的视频。"
-            enabled={statusRules.fastGrowth.enabled}
-            onEnabledChange={(enabled) => updateRule("fastGrowth", { enabled })}
-          >
-            <NumberField label="发布后观察窗口" value={statusRules.fastGrowth.hours} onChange={(value) => updateRule("fastGrowth", { hours: value })} suffix="小时内" />
-            <NumberField
-              label="每小时增长达到近30条均值的 1 /"
-              value={statusRules.fastGrowth.hourlyAverageDivisor}
-              onChange={(value) => updateRule("fastGrowth", { hourlyAverageDivisor: value })}
-              suffix="份"
-            />
-          </StatusRuleCard>
-
-          <StatusRuleCard
-            title="开局偏弱"
-            description="用于提醒刚发布但播放低于账号常规水平的视频。"
-            enabled={statusRules.weakStart.enabled}
-            onEnabledChange={(enabled) => updateRule("weakStart", { enabled })}
-          >
-            <NumberField label="发布后观察窗口" value={statusRules.weakStart.hours} onChange={(value) => updateRule("weakStart", { hours: value })} suffix="小时内" />
-            <NumberField
-              label="播放低于账号中位数"
-              value={statusRules.weakStart.medianRatio}
-              onChange={(value) => updateRule("weakStart", { medianRatio: value })}
-              suffix="比例"
-            />
-          </StatusRuleCard>
-
-          <StatusRuleCard
-            title="长尾增长"
-            description="用于识别发布较久后仍有新增播放的视频。"
-            enabled={statusRules.longTail.enabled}
-            onEnabledChange={(enabled) => updateRule("longTail", { enabled })}
-          >
-            <NumberField label="发布超过" value={statusRules.longTail.afterHours} onChange={(value) => updateRule("longTail", { afterHours: value })} suffix="小时后" />
-            <NumberField
-              label="每小时至少增长"
-              value={statusRules.longTail.minHourlyViewGrowth}
-              onChange={(value) => updateRule("longTail", { minHourlyViewGrowth: value })}
-              suffix="播放"
-            />
-          </StatusRuleCard>
-
-          <StatusRuleCard
-            title="潜力视频"
-            description="用于识别播放未必爆，但互动质量明显较好的视频。"
-            enabled={statusRules.potential.enabled}
-            onEnabledChange={(enabled) => updateRule("potential", { enabled })}
-          >
-            <NumberField
-              label="互动率达到"
-              value={statusRules.potential.interactionRate}
-              onChange={(value) => updateRule("potential", { interactionRate: value })}
-              suffix="比例"
-            />
-            <NumberField
-              label="或达到近30条互动率均值"
-              value={statusRules.potential.averageInteractionMultiplier}
-              onChange={(value) => updateRule("potential", { averageInteractionMultiplier: value })}
-              suffix="倍"
-            />
-          </StatusRuleCard>
-
-          <StatusRuleCard
-            title="表现低于预期"
-            description="用于识别发布一段时间后，播放仍明显低于账号均值的视频。"
-            enabled={statusRules.lowPerformance.enabled}
-            onEnabledChange={(enabled) => updateRule("lowPerformance", { enabled })}
-          >
-            <NumberField
-              label="发布超过"
-              value={statusRules.lowPerformance.afterHours}
-              onChange={(value) => updateRule("lowPerformance", { afterHours: value })}
-              suffix="小时后"
-            />
-            <NumberField
-              label="播放低于近30条均值"
-              value={statusRules.lowPerformance.averageViewsRatio}
-              onChange={(value) => updateRule("lowPerformance", { averageViewsRatio: value })}
-              suffix="比例"
-            />
-          </StatusRuleCard>
-
+          ))}
+          {statusRules.customRules.length === 0 ? <p className="rounded border border-dashed border-line p-4 text-sm text-muted">还没有自定义状态。新增一个状态后就可以配置判断条件。</p> : null}
           <div className="rounded border border-line bg-paper p-4 text-sm text-muted">
-            <h3 className="font-medium text-ink">正常</h3>
-            <p className="mt-2 leading-6">当上面所有启用的规则都没有命中时，视频会自动保持“正常”状态。</p>
+            <h3 className="font-medium text-ink">{statusRules.normal.label}</h3>
+            <p className="mt-2 leading-6">当上面所有启用的状态都没有命中时，视频会自动保持这个兜底状态。</p>
+            <TextField
+              label="兜底状态名称"
+              value={statusRules.normal.label}
+              onChange={(value) => setStatusRules((current) => ({ ...current, normal: { ...current.normal, label: value } }))}
+            />
           </div>
         </div>
       </section>
@@ -305,7 +317,7 @@ export default function SettingsForm({ config, metrics }: { config: DashboardCon
       <section className="rounded border border-line bg-white p-5">
         <h2 className="font-semibold">B站访问辅助 Cookie</h2>
         <p className="mt-2 text-sm leading-6 text-muted">
-          如果空间导入出现 412 或请求过于频繁，可以运行项目里的“登录B站获取Cookie.command”，在专用浏览器窗口登录 B站后自动保存 Cookie。也可以手动粘贴 Cookie。它只保存在本机数据库，不会写进代码。
+          如果空间导入或评论分析提示登录态无效，可以运行项目里的“登录B站获取Cookie.command”，在专用浏览器窗口登录 B站后自动保存 Cookie。也可以手动粘贴 Cookie。它只保存在本机数据库，不会写进代码。
         </p>
         <textarea
           value={bilibiliCookie}
@@ -421,33 +433,150 @@ function mergeMetrics(metrics: MetricDefinition[], customMetrics: CustomMetricDe
   return Array.from(merged.values());
 }
 
-function StatusRuleCard({
-  title,
-  description,
-  enabled,
-  onEnabledChange,
-  children
+function StatusRuleBuilder({
+  rule,
+  index,
+  isFirst,
+  isLast,
+  onUpdate,
+  onRemove,
+  onMove,
+  onAddCondition,
+  onUpdateCondition,
+  onRemoveCondition
 }: {
-  title: string;
-  description: string;
-  enabled: boolean;
-  onEnabledChange: (enabled: boolean) => void;
-  children: ReactNode;
+  rule: CustomStatusRule;
+  index: number;
+  isFirst: boolean;
+  isLast: boolean;
+  onUpdate: (values: Partial<CustomStatusRule>) => void;
+  onRemove: () => void;
+  onMove: (direction: -1 | 1) => void;
+  onAddCondition: () => void;
+  onUpdateCondition: (conditionId: string, values: Partial<StatusCondition>) => void;
+  onRemoveCondition: (conditionId: string) => void;
 }) {
   return (
     <div className="rounded border border-line p-4">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-medium">{title}</h3>
-          <p className="mt-1 text-sm leading-6 text-muted">{description}</p>
+          <div className="text-xs text-muted">优先级 {index + 1}</div>
+          <h3 className="mt-1 font-medium">{rule.label}</h3>
         </div>
-        <label className="flex shrink-0 items-center gap-2 text-sm text-muted">
-          <input type="checkbox" checked={enabled} onChange={(event) => onEnabledChange(event.target.checked)} />
-          启用
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <label className="flex items-center gap-2 text-muted">
+            <input type="checkbox" checked={rule.enabled} onChange={(event) => onUpdate({ enabled: event.target.checked })} />
+            启用
+          </label>
+          <button type="button" disabled={isFirst} onClick={() => onMove(-1)} className="h-8 rounded border border-line px-2 text-muted disabled:opacity-40">
+            上移
+          </button>
+          <button type="button" disabled={isLast} onClick={() => onMove(1)} className="h-8 rounded border border-line px-2 text-muted disabled:opacity-40">
+            下移
+          </button>
+          <button type="button" onClick={onRemove} className="h-8 rounded border border-line px-2 text-muted hover:text-coral">
+            删除
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-4 grid gap-3 md:grid-cols-[1fr_180px]">
+        <TextField label="状态名称" value={rule.label} onChange={(label) => onUpdate({ label })} />
+        <label className="mt-3 block first:mt-0">
+          <span className="text-sm font-medium">条件关系</span>
+          <select
+            value={rule.match}
+            onChange={(event) => onUpdate({ match: event.target.value === "any" ? "any" : "all" })}
+            className="mt-2 h-10 w-full rounded border border-line bg-white px-3 outline-none focus:border-bilibili"
+          >
+            <option value="all">全部条件满足</option>
+            <option value="any">任一条件满足</option>
+          </select>
         </label>
       </div>
-      <div className={`mt-4 grid gap-3 ${enabled ? "" : "opacity-45"}`}>{children}</div>
+
+      <div className={`mt-4 space-y-3 ${rule.enabled ? "" : "opacity-45"}`}>
+        {rule.conditions.map((condition) => (
+          <StatusConditionRow
+            key={condition.id}
+            condition={condition}
+            canRemove={rule.conditions.length > 1}
+            onUpdate={(values) => onUpdateCondition(condition.id, values)}
+            onRemove={() => onRemoveCondition(condition.id)}
+          />
+        ))}
+      </div>
+      <button type="button" onClick={onAddCondition} className="mt-3 h-9 rounded border border-line px-3 text-sm text-muted hover:text-ink">
+        添加条件
+      </button>
     </div>
+  );
+}
+
+function StatusConditionRow({
+  condition,
+  canRemove,
+  onUpdate,
+  onRemove
+}: {
+  condition: StatusCondition;
+  canRemove: boolean;
+  onUpdate: (values: Partial<StatusCondition>) => void;
+  onRemove: () => void;
+}) {
+  return (
+    <div className="grid gap-2 rounded border border-line bg-white p-3 md:grid-cols-[1fr_96px_128px_1fr_120px_auto]">
+      <SelectField label="指标" value={condition.metric} onChange={(metric) => onUpdate({ metric })} options={STATUS_CONDITION_METRICS} />
+      <SelectField
+        label="关系"
+        value={condition.operator}
+        onChange={(operator) => onUpdate({ operator: operator as StatusConditionOperator })}
+        options={STATUS_OPERATOR_OPTIONS}
+      />
+      <SelectField
+        label="比较对象"
+        value={condition.targetType}
+        onChange={(targetType) => onUpdate({ targetType: targetType === "metric" ? "metric" : "number" })}
+        options={[
+          { key: "number", label: "固定数值" },
+          { key: "metric", label: "另一指标" }
+        ]}
+      />
+      {condition.targetType === "metric" ? (
+        <SelectField label="目标指标" value={condition.targetMetric} onChange={(targetMetric) => onUpdate({ targetMetric })} options={STATUS_CONDITION_METRICS} />
+      ) : (
+        <NumberField label="目标数值" value={condition.value} onChange={(value) => onUpdate({ value })} suffix="" />
+      )}
+      {condition.targetType === "metric" ? <NumberField label="倍率" value={condition.multiplier} onChange={(multiplier) => onUpdate({ multiplier })} suffix="倍" /> : <div />}
+      <button type="button" disabled={!canRemove} onClick={onRemove} className="mt-7 h-10 rounded border border-line px-3 text-sm text-muted hover:text-coral disabled:opacity-40">
+        删除
+      </button>
+    </div>
+  );
+}
+
+function SelectField({
+  label,
+  value,
+  options,
+  onChange
+}: {
+  label: string;
+  value: string;
+  options: Array<{ key: string; label: string }>;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <label className="block">
+      <span className="text-sm font-medium">{label}</span>
+      <select value={value} onChange={(event) => onChange(event.target.value)} className="mt-2 h-10 w-full rounded border border-line bg-white px-3 outline-none focus:border-bilibili">
+        {options.map((option) => (
+          <option key={option.key} value={option.key}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 
@@ -475,6 +604,27 @@ function TextField({
     </label>
   );
 }
+
+function newStatusCondition(): StatusCondition {
+  return {
+    id: `condition_${Date.now()}_${Math.random().toString(36).slice(2)}`,
+    metric: "views",
+    operator: ">=",
+    targetType: "number",
+    value: 10000,
+    targetMetric: "accountRecentAverageViews",
+    multiplier: 1
+  };
+}
+
+const STATUS_OPERATOR_OPTIONS: Array<{ key: StatusConditionOperator; label: string }> = [
+  { key: ">=", label: ">=" },
+  { key: ">", label: ">" },
+  { key: "<=", label: "<=" },
+  { key: "<", label: "<" },
+  { key: "=", label: "=" },
+  { key: "!=", label: "!=" }
+];
 
 function NumberField({ label, value, suffix, onChange }: { label: string; value: number; suffix: string; onChange: (value: number) => void }) {
   return (

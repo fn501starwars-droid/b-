@@ -32,10 +32,73 @@ model Video {
   alerts          Alert[]
   groupMemberships VideoGroupMembership[]
   atlasBindings   AtlasCountryVideo[]
+  commentAnalysisRuns CommentAnalysisRun[]
+  comments        VideoComment[]
 
   @@unique([platform, platformVideoId])
   @@index([platform, status])
   @@index([publishedAt])
+}
+
+model CommentAnalysisRun {
+  id             String         @id @default(cuid())
+  videoId        String
+  status         String
+  sortOrder      String         @default("time")
+  limit          Int            @default(1000)
+  blockedWords   String?
+  totalCount     Int            @default(0)
+  fetchedCount   Int            @default(0)
+  errorMessage   String?
+  progressMessage String?
+  phase          String         @default("queued")
+  logs           String?
+  artifactDir    String?
+  csvPath        String?
+  mapHtmlPath    String?
+  wordcloudHtmlPath String?
+  contentInfoPath String?
+  pythonVersion  String?
+  analyzerPath   String?
+  startedAt      DateTime?
+  finishedAt     DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  video          Video          @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  comments       VideoComment[]
+
+  @@index([videoId, createdAt])
+  @@index([status, createdAt])
+}
+
+model VideoComment {
+  id        String   @id @default(cuid())
+  videoId   String
+  runId     String?
+  rpid      String
+  parentRpid String?
+  isReply   Boolean  @default(false)
+  oid       String
+  bvid      String
+  content   String
+  username  String?
+  mid       String?
+  sex       String?
+  level     Int      @default(0)
+  location  String?
+  likes     Int      @default(0)
+  ctime     DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  video     Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  run       CommentAnalysisRun? @relation(fields: [runId], references: [id], onDelete: SetNull)
+
+  @@unique([videoId, rpid])
+  @@index([videoId, parentRpid])
+  @@index([videoId, ctime])
+  @@index([videoId, likes])
+  @@index([runId])
+  @@index([location])
 }
 
 model VideoGroup {

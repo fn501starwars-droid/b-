@@ -15,7 +15,7 @@ export default async function AlertsPage() {
     <div className="space-y-5">
       <section className="rounded border border-line bg-white p-5">
         <h1 className="text-xl font-semibold">提醒中心</h1>
-        <p className="mt-2 text-sm text-muted">采集失败、快速增长、爆款和开局偏弱都会在这里汇总。</p>
+        <p className="mt-2 text-sm text-muted">采集失败和命中重点状况的视频都会在这里汇总。</p>
       </section>
       <section className="space-y-3">
         {alerts.length === 0 ? (

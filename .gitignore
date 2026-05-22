@@ -1,5 +1,7 @@
 node_modules
 .next
+.venv-comment-analyzer
+comment-analysis-artifacts
 .env
 .env.local
 .auth

@@ -14,6 +14,7 @@ type VideoTableRow = {
   title: string;
   author: string;
   status: string;
+  statusKey?: string;
   publishedAt: string | null;
   latestSnapshotAt: string | null;
   groups: VideoGroupBadge[];
@@ -153,7 +154,7 @@ export default function VideoTable({
                   <div className="mt-1 text-xs text-muted">{row.author}</div>
                 </td>
                 <td className="px-4 py-3">
-                  <StatusBadge status={row.status} />
+                  <StatusBadge status={row.status} statusKey={row.statusKey} />
                 </td>
                 <td className="px-4 py-3">
                   <GroupBadges groups={row.groups} videoId={row.id} />
@@ -193,13 +194,13 @@ function sortValue(row: VideoTableRow, key: SortKey) {
   return row.metrics[key] ?? -Infinity;
 }
 
-function StatusBadge({ status }: { status: string }) {
+function StatusBadge({ status, statusKey }: { status: string; statusKey?: string }) {
   const tone =
-    status === "爆款"
+    statusKey === "hot" || status === "爆款"
       ? "bg-coral/10 text-coral"
-      : status === "快速增长" || status === "潜力视频"
+      : statusKey === "fastGrowth" || statusKey === "potential" || status === "快速增长" || status === "潜力视频"
         ? "bg-mint/10 text-mint"
-        : status === "开局偏弱" || status === "表现低于预期"
+        : statusKey === "weakStart" || statusKey === "lowPerformance" || status === "开局偏弱" || status === "表现低于预期"
           ? "bg-amber/10 text-amber"
           : "bg-paper text-muted";
   return <span className={`inline-flex rounded px-2 py-1 text-xs font-medium ${tone}`}>{status}</span>;
