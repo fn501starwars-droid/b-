@@ -1,0 +1,4204 @@
+[
+  {
+    "code": "BT",
+    "name": "不丹",
+    "aliases": [
+      "不丹",
+      "不丹王国",
+      "Bhutan",
+      "Kingdom of Bhutan",
+      "BT",
+      "Thimphu"
+    ],
+    "position": [
+      75.139,
+      33.0
+    ]
+  },
+  {
+    "code": "TL",
+    "name": "东帝汶",
+    "aliases": [
+      "东帝汶",
+      "东帝汶民主共和国",
+      "Timor-Leste",
+      "Democratic Republic of Timor-Leste",
+      "TL",
+      "East Timor",
+      "República Democrática de Timor-Leste",
+      "Repúblika Demokrátika Timór-Leste",
+      "Timór Lorosa'e",
+      "Timor Lorosae",
+      "Dili"
+    ],
+    "position": [
+      84.977,
+      47.533
+    ]
+  },
+  {
+    "code": "CN",
+    "name": "中国",
+    "aliases": [
+      "中国",
+      "中方",
+      "北京",
+      "上海",
+      "香港",
+      "澳门",
+      "台湾",
+      "中国台湾",
+      "香港特别行政区",
+      "澳门特别行政区",
+      "China",
+      "People's Republic of China",
+      "CN",
+      "Zhōngguó",
+      "Zhongguo",
+      "Zhonghua",
+      "中华人民共和国",
+      "Zhōnghuá Rénmín Gònghéguó"
+    ],
+    "position": [
+      77,
+      42
+    ]
+  },
+  {
+    "code": "CF",
+    "name": "中非共和国",
+    "aliases": [
+      "中非共和国",
+      "Central African Republic",
+      "CF",
+      "République centrafricaine",
+      "Bangui"
+    ],
+    "position": [
+      55.833,
+      41.2
+    ]
+  },
+  {
+    "code": "DK",
+    "name": "丹麦",
+    "aliases": [
+      "丹麦",
+      "丹麦王国",
+      "Denmark",
+      "Kingdom of Denmark",
+      "DK",
+      "Danmark",
+      "Kongeriget Danmark",
+      "Copenhagen"
+    ],
+    "position": [
+      52.778,
+      21.6
+    ]
+  },
+  {
+    "code": "UA",
+    "name": "乌克兰",
+    "aliases": [
+      "乌克兰",
+      "Ukraine",
+      "UA",
+      "Ukrayina",
+      "Kyiv"
+    ],
+    "position": [
+      58.889,
+      24.4
+    ]
+  },
+  {
+    "code": "UZ",
+    "name": "乌兹别克斯坦",
+    "aliases": [
+      "乌兹别克斯坦",
+      "乌兹别克斯坦共和国",
+      "Uzbekistan",
+      "Republic of Uzbekistan",
+      "UZ",
+      "O‘zbekiston Respublikasi",
+      "Ўзбекистон Республикаси",
+      "Tashkent"
+    ],
+    "position": [
+      67.778,
+      27.6
+    ]
+  },
+  {
+    "code": "UG",
+    "name": "乌干达",
+    "aliases": [
+      "乌干达",
+      "乌干达共和国",
+      "Uganda",
+      "Republic of Uganda",
+      "UG",
+      "Jamhuri ya Uganda",
+      "Kampala"
+    ],
+    "position": [
+      58.889,
+      43.6
+    ]
+  },
+  {
+    "code": "UY",
+    "name": "乌拉圭",
+    "aliases": [
+      "乌拉圭",
+      "乌拉圭东岸共和国",
+      "Uruguay",
+      "Oriental Republic of Uruguay",
+      "UY",
+      "República Oriental del Uruguay",
+      "Montevideo"
+    ],
+    "position": [
+      34.444,
+      57.2
+    ]
+  },
+  {
+    "code": "TD",
+    "name": "乍得",
+    "aliases": [
+      "乍得",
+      "乍得共和国",
+      "Chad",
+      "Republic of Chad",
+      "TD",
+      "Tchad",
+      "République du Tchad",
+      "N'Djamena"
+    ],
+    "position": [
+      55.278,
+      38.0
+    ]
+  },
+  {
+    "code": "YE",
+    "name": "也门",
+    "aliases": [
+      "也门",
+      "也门共和国",
+      "Yemen",
+      "Republic of Yemen",
+      "YE",
+      "Yemeni Republic",
+      "al-Jumhūriyyah al-Yamaniyyah",
+      "Sana'a"
+    ],
+    "position": [
+      63.333,
+      38.0
+    ]
+  },
+  {
+    "code": "AM",
+    "name": "亚美尼亚",
+    "aliases": [
+      "亚美尼亚",
+      "亚美尼亚共和国",
+      "Armenia",
+      "Republic of Armenia",
+      "AM",
+      "Hayastan",
+      "Հայաստանի Հանրապետություն",
+      "Yerevan"
+    ],
+    "position": [
+      62.5,
+      28.0
+    ]
+  },
+  {
+    "code": "IL",
+    "name": "以色列",
+    "aliases": [
+      "以色列",
+      "以色列国",
+      "Israel",
+      "State of Israel",
+      "IL",
+      "Medīnat Yisrā'el",
+      "Jerusalem"
+    ],
+    "position": [
+      59.758,
+      31.412
+    ]
+  },
+  {
+    "code": "IQ",
+    "name": "伊拉克",
+    "aliases": [
+      "伊拉克",
+      "伊拉克共和国",
+      "Iraq",
+      "Republic of Iraq",
+      "IQ",
+      "Jumhūriyyat al-‘Irāq",
+      "Baghdad"
+    ],
+    "position": [
+      62.222,
+      30.8
+    ]
+  },
+  {
+    "code": "IR",
+    "name": "伊朗",
+    "aliases": [
+      "伊朗",
+      "德黑兰",
+      "伊朗伊斯兰共和国",
+      "Iran",
+      "Islamic Republic of Iran",
+      "IR",
+      "Iran, Islamic Republic of",
+      "Jomhuri-ye Eslāmi-ye Irān",
+      "Tehran"
+    ],
+    "position": [
+      64.722,
+      31.2
+    ]
+  },
+  {
+    "code": "BZ",
+    "name": "伯利兹",
+    "aliases": [
+      "伯利兹",
+      "Belize",
+      "BZ",
+      "Belmopan"
+    ],
+    "position": [
+      25.347,
+      37.1
+    ]
+  },
+  {
+    "code": "CV",
+    "name": "佛得角",
+    "aliases": [
+      "佛得角",
+      "佛得角共和国",
+      "Cape Verde",
+      "Republic of Cabo Verde",
+      "CV",
+      "República de Cabo Verde",
+      "Praia"
+    ],
+    "position": [
+      43.599,
+      37.384
+    ]
+  },
+  {
+    "code": "RU",
+    "name": "俄罗斯",
+    "aliases": [
+      "俄罗斯",
+      "俄国",
+      "莫斯科",
+      "俄方",
+      "俄罗斯联邦",
+      "Russia",
+      "Russian Federation",
+      "RU",
+      "Российская Федерация",
+      "Moscow"
+    ],
+    "position": [
+      77.778,
+      20.0
+    ]
+  },
+  {
+    "code": "BG",
+    "name": "保加利亚",
+    "aliases": [
+      "保加利亚",
+      "保加利亚共和国",
+      "Bulgaria",
+      "Republic of Bulgaria",
+      "BG",
+      "Република България",
+      "Sofia"
+    ],
+    "position": [
+      56.944,
+      26.8
+    ]
+  },
+  {
+    "code": "HR",
+    "name": "克罗地亚",
+    "aliases": [
+      "克罗地亚",
+      "克罗地亚共和国",
+      "Croatia",
+      "Republic of Croatia",
+      "HR",
+      "Hrvatska",
+      "Republika Hrvatska",
+      "Zagreb"
+    ],
+    "position": [
+      54.306,
+      25.933
+    ]
+  },
+  {
+    "code": "GU",
+    "name": "关岛",
+    "aliases": [
+      "关岛",
+      "Guam",
+      "GU",
+      "Guåhån",
+      "Hagåtña"
+    ],
+    "position": [
+      90.218,
+      38.613
+    ]
+  },
+  {
+    "code": "GM",
+    "name": "冈比亚",
+    "aliases": [
+      "冈比亚",
+      "冈比亚共和国",
+      "Gambia",
+      "Republic of the Gambia",
+      "GM",
+      "Banjul"
+    ],
+    "position": [
+      45.398,
+      38.613
+    ]
+  },
+  {
+    "code": "IS",
+    "name": "冰岛",
+    "aliases": [
+      "冰岛",
+      "Iceland",
+      "IS",
+      "Island",
+      "Republic of Iceland",
+      "Lýðveldið Ísland",
+      "Reykjavik"
+    ],
+    "position": [
+      45.0,
+      18.0
+    ]
+  },
+  {
+    "code": "GN",
+    "name": "几内亚",
+    "aliases": [
+      "几内亚",
+      "几内亚共和国",
+      "Guinea",
+      "Republic of Guinea",
+      "GN",
+      "République de Guinée",
+      "Conakry"
+    ],
+    "position": [
+      47.222,
+      39.6
+    ]
+  },
+  {
+    "code": "GW",
+    "name": "几内亚比绍",
+    "aliases": [
+      "几内亚比绍",
+      "几内亚比绍共和国",
+      "Guinea-Bissau",
+      "Republic of Guinea-Bissau",
+      "GW",
+      "República da Guiné-Bissau",
+      "Bissau"
+    ],
+    "position": [
+      45.833,
+      39.2
+    ]
+  },
+  {
+    "code": "LI",
+    "name": "列支敦士登",
+    "aliases": [
+      "列支敦士登",
+      "列支敦士登公国",
+      "Liechtenstein",
+      "Principality of Liechtenstein",
+      "LI",
+      "Fürstentum Liechtenstein",
+      "Vaduz"
+    ],
+    "position": [
+      52.648,
+      25.093
+    ]
+  },
+  {
+    "code": "CG",
+    "name": "刚果（布）",
+    "aliases": [
+      "刚果布",
+      "刚果（布）",
+      "刚果共和国",
+      "刚果",
+      "Republic of the Congo",
+      "CG",
+      "Congo",
+      "Congo-Brazzaville",
+      "Brazzaville"
+    ],
+    "position": [
+      54.167,
+      44.4
+    ]
+  },
+  {
+    "code": "CD",
+    "name": "刚果（金）",
+    "aliases": [
+      "刚果金",
+      "刚果（金）",
+      "刚果民主共和国",
+      "民主刚果",
+      "DR Congo",
+      "Democratic Republic of the Congo",
+      "CD",
+      "Congo-Kinshasa",
+      "Congo, the Democratic Republic of the",
+      "DRC",
+      "Kinshasa"
+    ],
+    "position": [
+      56.944,
+      44.0
+    ]
+  },
+  {
+    "code": "LY",
+    "name": "利比亚",
+    "aliases": [
+      "利比亚",
+      "利比亚国",
+      "Libya",
+      "State of Libya",
+      "LY",
+      "Dawlat Libya",
+      "Tripoli"
+    ],
+    "position": [
+      54.722,
+      34.0
+    ]
+  },
+  {
+    "code": "LR",
+    "name": "利比里亚",
+    "aliases": [
+      "利比里亚",
+      "利比里亚共和国",
+      "Liberia",
+      "Republic of Liberia",
+      "LR",
+      "Monrovia"
+    ],
+    "position": [
+      47.361,
+      41.4
+    ]
+  },
+  {
+    "code": "CA",
+    "name": "加拿大",
+    "aliases": [
+      "加拿大",
+      "Canada",
+      "CA",
+      "Ottawa"
+    ],
+    "position": [
+      23.611,
+      20.0
+    ]
+  },
+  {
+    "code": "GH",
+    "name": "加纳",
+    "aliases": [
+      "加纳",
+      "加纳共和国",
+      "Ghana",
+      "Republic of Ghana",
+      "GH",
+      "Accra"
+    ],
+    "position": [
+      49.444,
+      40.8
+    ]
+  },
+  {
+    "code": "GA",
+    "name": "加蓬",
+    "aliases": [
+      "加蓬",
+      "加蓬共和国",
+      "Gabon",
+      "Gabonese Republic",
+      "GA",
+      "République Gabonaise",
+      "Libreville"
+    ],
+    "position": [
+      53.264,
+      44.4
+    ]
+  },
+  {
+    "code": "HU",
+    "name": "匈牙利",
+    "aliases": [
+      "匈牙利",
+      "Hungary",
+      "HU",
+      "Budapest"
+    ],
+    "position": [
+      55.556,
+      25.2
+    ]
+  },
+  {
+    "code": "MK",
+    "name": "北馬其頓",
+    "aliases": [
+      "北馬其頓",
+      "北馬其頓共和國",
+      "North Macedonia",
+      "Republic of North Macedonia",
+      "MK",
+      "The former Yugoslav Republic of Macedonia",
+      "Macedonia, The Former Yugoslav Republic of",
+      "Република Северна Македонија",
+      "Skopje"
+    ],
+    "position": [
+      56.111,
+      27.267
+    ]
+  },
+  {
+    "code": "MP",
+    "name": "北马里亚纳群岛",
+    "aliases": [
+      "北马里亚纳群岛",
+      "Northern Mariana Islands",
+      "Commonwealth of the Northern Mariana Islands",
+      "MP",
+      "Sankattan Siha Na Islas Mariånas",
+      "Saipan"
+    ],
+    "position": [
+      90.486,
+      37.92
+    ]
+  },
+  {
+    "code": "GS",
+    "name": "南乔治亚",
+    "aliases": [
+      "南乔治亚",
+      "南乔治亚岛和南桑威奇群岛",
+      "South Georgia",
+      "South Georgia and the South Sandwich Islands",
+      "GS",
+      "King Edward Point"
+    ],
+    "position": [
+      39.722,
+      65.8
+    ]
+  },
+  {
+    "code": "AQ",
+    "name": "南极洲",
+    "aliases": [
+      "南极洲",
+      "Antarctica",
+      "AQ"
+    ],
+    "position": [
+      50.0,
+      80.0
+    ]
+  },
+  {
+    "code": "SS",
+    "name": "南苏丹",
+    "aliases": [
+      "南苏丹",
+      "南苏丹共和国",
+      "South Sudan",
+      "Republic of South Sudan",
+      "SS",
+      "Juba"
+    ],
+    "position": [
+      58.333,
+      41.2
+    ]
+  },
+  {
+    "code": "ZA",
+    "name": "南非",
+    "aliases": [
+      "南非",
+      "南非共和国",
+      "South Africa",
+      "Republic of South Africa",
+      "ZA",
+      "RSA",
+      "Suid-Afrika",
+      "Pretoria",
+      "Bloemfontein",
+      "Cape Town"
+    ],
+    "position": [
+      56.667,
+      55.6
+    ]
+  },
+  {
+    "code": "BW",
+    "name": "博茨瓦纳",
+    "aliases": [
+      "博茨瓦纳",
+      "博茨瓦纳共和国",
+      "Botswana",
+      "Republic of Botswana",
+      "BW",
+      "Lefatshe la Botswana",
+      "Gaborone"
+    ],
+    "position": [
+      56.667,
+      52.8
+    ]
+  },
+  {
+    "code": "QA",
+    "name": "卡塔尔",
+    "aliases": [
+      "卡塔尔",
+      "卡塔尔国",
+      "Qatar",
+      "State of Qatar",
+      "QA",
+      "Dawlat Qaṭar",
+      "Doha"
+    ],
+    "position": [
+      64.236,
+      33.8
+    ]
+  },
+  {
+    "code": "RW",
+    "name": "卢旺达",
+    "aliases": [
+      "卢旺达",
+      "卢旺达共和国",
+      "Rwanda",
+      "Republic of Rwanda",
+      "RW",
+      "Repubulika y'u Rwanda",
+      "République du Rwanda",
+      "Kigali"
+    ],
+    "position": [
+      58.333,
+      44.8
+    ]
+  },
+  {
+    "code": "LU",
+    "name": "卢森堡",
+    "aliases": [
+      "卢森堡",
+      "卢森堡大公国",
+      "Luxembourg",
+      "Grand Duchy of Luxembourg",
+      "LU",
+      "Grand-Duché de Luxembourg",
+      "Großherzogtum Luxemburg",
+      "Groussherzogtum Lëtzebuerg"
+    ],
+    "position": [
+      51.713,
+      24.1
+    ]
+  },
+  {
+    "code": "IN",
+    "name": "印度",
+    "aliases": [
+      "印度",
+      "印度共和国",
+      "India",
+      "Republic of India",
+      "IN",
+      "Bhārat",
+      "Bharat Ganrajya",
+      "இந்தியா",
+      "New Delhi"
+    ],
+    "position": [
+      71.389,
+      36.0
+    ]
+  },
+  {
+    "code": "ID",
+    "name": "印度尼西亚",
+    "aliases": [
+      "印度尼西亚",
+      "印度尼西亚共和国",
+      "Indonesia",
+      "Republic of Indonesia",
+      "ID",
+      "Republik Indonesia",
+      "Jakarta"
+    ],
+    "position": [
+      83.333,
+      46.0
+    ]
+  },
+  {
+    "code": "GT",
+    "name": "危地马拉",
+    "aliases": [
+      "危地马拉",
+      "危地马拉共和国",
+      "Guatemala",
+      "Republic of Guatemala",
+      "GT",
+      "Guatemala City"
+    ],
+    "position": [
+      24.931,
+      37.8
+    ]
+  },
+  {
+    "code": "EC",
+    "name": "厄瓜多尔",
+    "aliases": [
+      "厄瓜多尔",
+      "厄瓜多尔共和国",
+      "Ecuador",
+      "Republic of Ecuador",
+      "EC",
+      "República del Ecuador",
+      "Quito"
+    ],
+    "position": [
+      28.472,
+      44.8
+    ]
+  },
+  {
+    "code": "ER",
+    "name": "厄立特里亚",
+    "aliases": [
+      "厄立特里亚",
+      "Eritrea",
+      "State of Eritrea",
+      "ER",
+      "ሃገረ ኤርትራ",
+      "Dawlat Iritriyá",
+      "ʾErtrā",
+      "Iritriyā",
+      "Asmara"
+    ],
+    "position": [
+      60.833,
+      38.0
+    ]
+  },
+  {
+    "code": "SY",
+    "name": "叙利亚",
+    "aliases": [
+      "叙利亚",
+      "叙利亚阿拉伯共和国",
+      "Syria",
+      "Syrian Arab Republic",
+      "SY",
+      "Al-Jumhūrīyah Al-ʻArabīyah As-Sūrīyah",
+      "Damascus"
+    ],
+    "position": [
+      60.556,
+      30.0
+    ]
+  },
+  {
+    "code": "CU",
+    "name": "古巴",
+    "aliases": [
+      "古巴",
+      "古巴共和国",
+      "Cuba",
+      "Republic of Cuba",
+      "CU",
+      "República de Cuba",
+      "Havana"
+    ],
+    "position": [
+      27.778,
+      35.4
+    ]
+  },
+  {
+    "code": "KG",
+    "name": "吉尔吉斯斯坦",
+    "aliases": [
+      "吉尔吉斯斯坦",
+      "吉尔吉斯斯坦共和国",
+      "Kyrgyzstan",
+      "Kyrgyz Republic",
+      "KG",
+      "Киргизия",
+      "Кыргыз Республикасы",
+      "Kyrgyz Respublikasy",
+      "Bishkek"
+    ],
+    "position": [
+      70.833,
+      27.6
+    ]
+  },
+  {
+    "code": "DJ",
+    "name": "吉布提",
+    "aliases": [
+      "吉布提",
+      "吉布提共和国",
+      "Djibouti",
+      "Republic of Djibouti",
+      "DJ",
+      "Jabuuti",
+      "Gabuuti",
+      "République de Djibouti",
+      "Gabuutih Ummuuno",
+      "Jamhuuriyadda Jabuuti"
+    ],
+    "position": [
+      61.944,
+      39.4
+    ]
+  },
+  {
+    "code": "KZ",
+    "name": "哈萨克斯坦",
+    "aliases": [
+      "哈萨克斯坦",
+      "哈萨克斯坦共和国",
+      "Kazakhstan",
+      "Republic of Kazakhstan",
+      "KZ",
+      "Qazaqstan",
+      "Казахстан",
+      "Қазақстан Республикасы",
+      "Qazaqstan Respublïkası",
+      "Республика Казахстан",
+      "Respublika Kazakhstan",
+      "Astana"
+    ],
+    "position": [
+      68.59,
+      24.792
+    ]
+  },
+  {
+    "code": "CO",
+    "name": "哥伦比亚",
+    "aliases": [
+      "哥伦比亚",
+      "哥伦比亚共和国",
+      "Colombia",
+      "Republic of Colombia",
+      "CO",
+      "República de Colombia",
+      "Bogotá"
+    ],
+    "position": [
+      30.0,
+      42.4
+    ]
+  },
+  {
+    "code": "CR",
+    "name": "哥斯达黎加",
+    "aliases": [
+      "哥斯达黎加",
+      "哥斯达黎加共和国",
+      "Costa Rica",
+      "Republic of Costa Rica",
+      "CR",
+      "República de Costa Rica",
+      "San José"
+    ],
+    "position": [
+      26.667,
+      40.0
+    ]
+  },
+  {
+    "code": "CM",
+    "name": "喀麦隆",
+    "aliases": [
+      "喀麦隆",
+      "喀麦隆共和国",
+      "Cameroon",
+      "Republic of Cameroon",
+      "CM",
+      "République du Cameroun",
+      "Yaoundé"
+    ],
+    "position": [
+      53.333,
+      41.6
+    ]
+  },
+  {
+    "code": "TV",
+    "name": "图瓦卢",
+    "aliases": [
+      "图瓦卢",
+      "Tuvalu",
+      "TV",
+      "Funafuti"
+    ],
+    "position": [
+      98,
+      47.2
+    ]
+  },
+  {
+    "code": "TM",
+    "name": "土库曼斯坦",
+    "aliases": [
+      "土库曼斯坦",
+      "Turkmenistan",
+      "TM",
+      "Ashgabat"
+    ],
+    "position": [
+      66.667,
+      28.0
+    ]
+  },
+  {
+    "code": "TR",
+    "name": "土耳其",
+    "aliases": [
+      "土耳其",
+      "土耳其共和国",
+      "Turkey",
+      "Republic of Turkey",
+      "TR",
+      "Turkiye",
+      "Türkiye Cumhuriyeti",
+      "Ankara"
+    ],
+    "position": [
+      59.722,
+      28.4
+    ]
+  },
+  {
+    "code": "LC",
+    "name": "圣卢西亚",
+    "aliases": [
+      "圣卢西亚",
+      "Saint Lucia",
+      "LC",
+      "Castries"
+    ],
+    "position": [
+      33.065,
+      38.447
+    ]
+  },
+  {
+    "code": "KN",
+    "name": "圣基茨和尼维斯",
+    "aliases": [
+      "圣基茨和尼维斯",
+      "圣克里斯托弗和尼维斯联邦",
+      "Saint Kitts and Nevis",
+      "Federation of Saint Christopher and Nevis",
+      "KN",
+      "Basseterre"
+    ],
+    "position": [
+      32.569,
+      37.067
+    ]
+  },
+  {
+    "code": "ST",
+    "name": "圣多美和普林西比",
+    "aliases": [
+      "圣多美和普林西比",
+      "圣多美和普林西比民主共和国",
+      "São Tomé and Príncipe",
+      "Democratic Republic of São Tomé and Príncipe",
+      "ST",
+      "Sao Tome and Principe",
+      "República Democrática de São Tomé e Príncipe",
+      "São Tomé"
+    ],
+    "position": [
+      51.944,
+      43.6
+    ]
+  },
+  {
+    "code": "BL",
+    "name": "圣巴泰勒米",
+    "aliases": [
+      "圣巴泰勒米",
+      "圣巴泰勒米集体",
+      "Saint Barthélemy",
+      "Collectivity of Saint Barthélemy",
+      "BL",
+      "St. Barthelemy",
+      "Collectivité de Saint-Barthélemy",
+      "Gustavia"
+    ],
+    "position": [
+      32.384,
+      36.6
+    ]
+  },
+  {
+    "code": "VC",
+    "name": "圣文森特和格林纳丁斯",
+    "aliases": [
+      "圣文森特和格林纳丁斯",
+      "Saint Vincent and the Grenadines",
+      "VC",
+      "Kingstown"
+    ],
+    "position": [
+      33.0,
+      38.7
+    ]
+  },
+  {
+    "code": "PM",
+    "name": "圣皮埃尔和密克隆",
+    "aliases": [
+      "圣皮埃尔和密克隆",
+      "Saint Pierre and Miquelon",
+      "PM",
+      "Collectivité territoriale de Saint-Pierre-et-Miquelon",
+      "Saint-Pierre"
+    ],
+    "position": [
+      34.352,
+      25.267
+    ]
+  },
+  {
+    "code": "CX",
+    "name": "圣诞岛",
+    "aliases": [
+      "圣诞岛",
+      "Christmas Island",
+      "Territory of Christmas Island",
+      "CX",
+      "Flying Fish Cove"
+    ],
+    "position": [
+      79.352,
+      48.2
+    ]
+  },
+  {
+    "code": "SH",
+    "name": "圣赫勒拿、阿森松和特里斯坦-达库尼亚",
+    "aliases": [
+      "圣赫勒拿、阿森松和特里斯坦-达库尼亚",
+      "Saint Helena, Ascension and Tristan da Cunha",
+      "Saint Helena",
+      "St. Helena, Ascension and Tristan da Cunha",
+      "Jamestown"
+    ],
+    "position": [
+      48.411,
+      50.38
+    ]
+  },
+  {
+    "code": "MF",
+    "name": "圣马丁",
+    "aliases": [
+      "圣马丁",
+      "Saint Martin",
+      "MF",
+      "Collectivity of Saint Martin",
+      "Collectivité de Saint-Martin",
+      "Saint Martin (French part)",
+      "Marigot"
+    ],
+    "position": [
+      32.486,
+      36.772
+    ]
+  },
+  {
+    "code": "SX",
+    "name": "圣马丁岛",
+    "aliases": [
+      "圣马丁岛",
+      "Sint Maarten",
+      "SX",
+      "Sint Maarten (Dutch part)",
+      "Philipsburg"
+    ],
+    "position": [
+      32.486,
+      36.787
+    ]
+  },
+  {
+    "code": "SM",
+    "name": "圣马力诺",
+    "aliases": [
+      "圣马力诺",
+      "圣马力诺共和国",
+      "San Marino",
+      "Republic of San Marino",
+      "SM",
+      "Repubblica di San Marino",
+      "City of San Marino"
+    ],
+    "position": [
+      53.449,
+      26.493
+    ]
+  },
+  {
+    "code": "GY",
+    "name": "圭亚那",
+    "aliases": [
+      "圭亚那",
+      "圭亚那共和国",
+      "Guyana",
+      "Co-operative Republic of Guyana",
+      "GY",
+      "Georgetown"
+    ],
+    "position": [
+      33.611,
+      42.0
+    ]
+  },
+  {
+    "code": "TZ",
+    "name": "坦桑尼亚",
+    "aliases": [
+      "坦桑尼亚",
+      "坦桑尼亚联合共和国",
+      "Tanzania",
+      "United Republic of Tanzania",
+      "TZ",
+      "Tanzania, United Republic of",
+      "Jamhuri ya Muungano wa Tanzania",
+      "Dodoma"
+    ],
+    "position": [
+      59.722,
+      46.4
+    ]
+  },
+  {
+    "code": "EG",
+    "name": "埃及",
+    "aliases": [
+      "埃及",
+      "阿拉伯埃及共和国",
+      "Egypt",
+      "Arab Republic of Egypt",
+      "EG",
+      "Cairo"
+    ],
+    "position": [
+      58.333,
+      33.2
+    ]
+  },
+  {
+    "code": "ET",
+    "name": "埃塞俄比亚",
+    "aliases": [
+      "埃塞俄比亚",
+      "埃塞俄比亚联邦民主共和国",
+      "Ethiopia",
+      "Federal Democratic Republic of Ethiopia",
+      "ET",
+      "ʾĪtyōṗṗyā",
+      "የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ",
+      "Addis Ababa"
+    ],
+    "position": [
+      60.556,
+      40.8
+    ]
+  },
+  {
+    "code": "KI",
+    "name": "基里巴斯",
+    "aliases": [
+      "基里巴斯",
+      "基里巴斯共和国",
+      "Kiribati",
+      "Independent and Sovereign Republic of Kiribati",
+      "KI",
+      "Republic of Kiribati",
+      "Ribaberiki Kiribati",
+      "South Tarawa"
+    ],
+    "position": [
+      98,
+      43.433
+    ]
+  },
+  {
+    "code": "TJ",
+    "name": "塔吉克斯坦",
+    "aliases": [
+      "塔吉克斯坦",
+      "塔吉克斯坦共和国",
+      "Tajikistan",
+      "Republic of Tajikistan",
+      "TJ",
+      "Toçikiston",
+      "Ҷумҳурии Тоҷикистон",
+      "Çumhuriyi Toçikiston",
+      "Dushanbe"
+    ],
+    "position": [
+      69.722,
+      28.4
+    ]
+  },
+  {
+    "code": "SN",
+    "name": "塞内加尔",
+    "aliases": [
+      "塞内加尔",
+      "塞内加尔共和国",
+      "Senegal",
+      "Republic of Senegal",
+      "SN",
+      "République du Sénégal",
+      "Dakar"
+    ],
+    "position": [
+      46.111,
+      38.4
+    ]
+  },
+  {
+    "code": "RS",
+    "name": "塞尔维亚",
+    "aliases": [
+      "塞尔维亚",
+      "塞尔维亚共和国",
+      "Serbia",
+      "Republic of Serbia",
+      "RS",
+      "Srbija",
+      "Република Србија",
+      "Republika Srbija",
+      "Belgrade"
+    ],
+    "position": [
+      55.833,
+      26.4
+    ]
+  },
+  {
+    "code": "SL",
+    "name": "塞拉利昂",
+    "aliases": [
+      "塞拉利昂",
+      "塞拉利昂共和国",
+      "Sierra Leone",
+      "Republic of Sierra Leone",
+      "SL",
+      "Freetown"
+    ],
+    "position": [
+      46.806,
+      40.6
+    ]
+  },
+  {
+    "code": "CY",
+    "name": "塞浦路斯",
+    "aliases": [
+      "塞浦路斯",
+      "塞浦路斯共和国",
+      "Cyprus",
+      "Republic of Cyprus",
+      "CY",
+      "Kýpros",
+      "Kıbrıs",
+      "Κυπριακή Δημοκρατία",
+      "Kıbrıs Cumhuriyeti",
+      "Nicosia"
+    ],
+    "position": [
+      59.167,
+      30.0
+    ]
+  },
+  {
+    "code": "SC",
+    "name": "塞舌尔",
+    "aliases": [
+      "塞舌尔",
+      "塞舌尔共和国",
+      "Seychelles",
+      "Republic of Seychelles",
+      "SC",
+      "Repiblik Sesel",
+      "République des Seychelles",
+      "Victoria"
+    ],
+    "position": [
+      65.463,
+      45.833
+    ]
+  },
+  {
+    "code": "MX",
+    "name": "墨西哥",
+    "aliases": [
+      "墨西哥",
+      "墨西哥合众国",
+      "Mexico",
+      "United Mexican States",
+      "MX",
+      "Mexicanos",
+      "Estados Unidos Mexicanos",
+      "Mexico City"
+    ],
+    "position": [
+      21.667,
+      34.8
+    ]
+  },
+  {
+    "code": "TG",
+    "name": "多哥",
+    "aliases": [
+      "多哥",
+      "多哥共和国",
+      "Togo",
+      "Togolese Republic",
+      "TG",
+      "Togolese",
+      "République Togolaise",
+      "Lomé"
+    ],
+    "position": [
+      50.324,
+      40.8
+    ]
+  },
+  {
+    "code": "DO",
+    "name": "多明尼加",
+    "aliases": [
+      "多明尼加",
+      "多明尼加共和国",
+      "Dominican Republic",
+      "DO",
+      "Santo Domingo"
+    ],
+    "position": [
+      30.37,
+      36.4
+    ]
+  },
+  {
+    "code": "DM",
+    "name": "多米尼加",
+    "aliases": [
+      "多米尼加",
+      "多米尼加共和国",
+      "Dominica",
+      "Commonwealth of Dominica",
+      "DM",
+      "Dominique",
+      "Wai‘tu kubuli",
+      "Roseau"
+    ],
+    "position": [
+      32.963,
+      37.833
+    ]
+  },
+  {
+    "code": "AX",
+    "name": "奥兰群岛",
+    "aliases": [
+      "奥兰群岛",
+      "Åland Islands",
+      "AX",
+      "Aaland",
+      "Aland",
+      "Ahvenanmaa",
+      "Mariehamn"
+    ],
+    "position": [
+      55.528,
+      19.953
+    ]
+  },
+  {
+    "code": "AT",
+    "name": "奥地利",
+    "aliases": [
+      "奥地利",
+      "奥地利共和国",
+      "Austria",
+      "Republic of Austria",
+      "AT",
+      "Osterreich",
+      "Oesterreich",
+      "Vienna"
+    ],
+    "position": [
+      53.704,
+      25.067
+    ]
+  },
+  {
+    "code": "VE",
+    "name": "委内瑞拉",
+    "aliases": [
+      "委内瑞拉",
+      "委内瑞拉玻利瓦尔共和国",
+      "Venezuela",
+      "Bolivarian Republic of Venezuela",
+      "VE",
+      "Venezuela, Bolivarian Republic of",
+      "República Bolivariana de Venezuela",
+      "Caracas"
+    ],
+    "position": [
+      31.667,
+      40.8
+    ]
+  },
+  {
+    "code": "BD",
+    "name": "孟加拉国",
+    "aliases": [
+      "孟加拉国",
+      "孟加拉人民共和国",
+      "Bangladesh",
+      "People's Republic of Bangladesh",
+      "BD",
+      "Gônôprôjatôntri Bangladesh",
+      "Dhaka"
+    ],
+    "position": [
+      75.0,
+      34.4
+    ]
+  },
+  {
+    "code": "AO",
+    "name": "安哥拉",
+    "aliases": [
+      "安哥拉",
+      "安哥拉共和国",
+      "Angola",
+      "Republic of Angola",
+      "AO",
+      "República de Angola",
+      "ʁɛpublika de an'ɡɔla",
+      "Luanda"
+    ],
+    "position": [
+      55.139,
+      49.0
+    ]
+  },
+  {
+    "code": "AI",
+    "name": "安圭拉",
+    "aliases": [
+      "安圭拉",
+      "Anguilla",
+      "AI",
+      "The Valley"
+    ],
+    "position": [
+      32.454,
+      36.7
+    ]
+  },
+  {
+    "code": "AG",
+    "name": "安提瓜和巴布达",
+    "aliases": [
+      "安提瓜和巴布达",
+      "Antigua and Barbuda",
+      "AG",
+      "Saint John's"
+    ],
+    "position": [
+      32.833,
+      37.18
+    ]
+  },
+  {
+    "code": "AD",
+    "name": "安道尔",
+    "aliases": [
+      "安道尔",
+      "安道尔公国",
+      "Andorra",
+      "Principality of Andorra",
+      "AD",
+      "Principat d'Andorra",
+      "Andorra la Vella"
+    ],
+    "position": [
+      50.417,
+      27.0
+    ]
+  },
+  {
+    "code": "FM",
+    "name": "密克罗尼西亚",
+    "aliases": [
+      "密克罗尼西亚",
+      "密克罗尼西亚联邦",
+      "Micronesia",
+      "Federated States of Micronesia",
+      "FM",
+      "Micronesia, Federated States of",
+      "Palikir"
+    ],
+    "position": [
+      93.958,
+      41.233
+    ]
+  },
+  {
+    "code": "NI",
+    "name": "尼加拉瓜",
+    "aliases": [
+      "尼加拉瓜",
+      "尼加拉瓜共和国",
+      "Nicaragua",
+      "Republic of Nicaragua",
+      "NI",
+      "República de Nicaragua",
+      "Managua"
+    ],
+    "position": [
+      26.389,
+      38.8
+    ]
+  },
+  {
+    "code": "NG",
+    "name": "尼日利亚",
+    "aliases": [
+      "尼日利亚",
+      "尼日利亚联邦共和国",
+      "Nigeria",
+      "Federal Republic of Nigeria",
+      "NG",
+      "Nijeriya",
+      "Naíjíríà",
+      "Abuja"
+    ],
+    "position": [
+      52.222,
+      40.0
+    ]
+  },
+  {
+    "code": "NE",
+    "name": "尼日尔",
+    "aliases": [
+      "尼日尔",
+      "尼日尔共和国",
+      "Niger",
+      "Republic of Niger",
+      "NE",
+      "Nijar",
+      "Niamey"
+    ],
+    "position": [
+      52.222,
+      37.6
+    ]
+  },
+  {
+    "code": "NP",
+    "name": "尼泊尔",
+    "aliases": [
+      "尼泊尔",
+      "尼泊尔联邦民主共和国",
+      "Nepal",
+      "Federal Democratic Republic of Nepal",
+      "NP",
+      "Loktāntrik Ganatantra Nepāl",
+      "Kathmandu"
+    ],
+    "position": [
+      73.333,
+      32.8
+    ]
+  },
+  {
+    "code": "PS",
+    "name": "巴勒斯坦",
+    "aliases": [
+      "巴勒斯坦",
+      "巴勒斯坦国",
+      "Palestine",
+      "State of Palestine",
+      "PS",
+      "Palestine, State of",
+      "Dawlat Filasṭin",
+      "Ramallah",
+      "Jerusalem"
+    ],
+    "position": [
+      59.778,
+      31.24
+    ]
+  },
+  {
+    "code": "BS",
+    "name": "巴哈马",
+    "aliases": [
+      "巴哈马",
+      "巴哈马联邦",
+      "Bahamas",
+      "Commonwealth of the Bahamas",
+      "BS",
+      "Nassau"
+    ],
+    "position": [
+      28.501,
+      33.986
+    ]
+  },
+  {
+    "code": "PK",
+    "name": "巴基斯坦",
+    "aliases": [
+      "巴基斯坦",
+      "巴基斯坦伊斯兰共和国",
+      "Pakistan",
+      "Islamic Republic of Pakistan",
+      "PK",
+      "Pākistān",
+      "Islāmī Jumhūriya'eh Pākistān",
+      "Islamabad"
+    ],
+    "position": [
+      69.444,
+      32.0
+    ]
+  },
+  {
+    "code": "BB",
+    "name": "巴巴多斯",
+    "aliases": [
+      "巴巴多斯",
+      "Barbados",
+      "BB",
+      "Bridgetown"
+    ],
+    "position": [
+      33.463,
+      38.733
+    ]
+  },
+  {
+    "code": "PG",
+    "name": "巴布亚新几内亚",
+    "aliases": [
+      "巴布亚新几内亚",
+      "Papua New Guinea",
+      "Independent State of Papua New Guinea",
+      "PG",
+      "Independen Stet bilong Papua Niugini",
+      "Port Moresby"
+    ],
+    "position": [
+      90.833,
+      46.4
+    ]
+  },
+  {
+    "code": "PY",
+    "name": "巴拉圭",
+    "aliases": [
+      "巴拉圭",
+      "巴拉圭共和国",
+      "Paraguay",
+      "Republic of Paraguay",
+      "PY",
+      "República del Paraguay",
+      "Tetã Paraguái",
+      "Asunción"
+    ],
+    "position": [
+      33.889,
+      53.2
+    ]
+  },
+  {
+    "code": "PA",
+    "name": "巴拿马",
+    "aliases": [
+      "巴拿马",
+      "巴拿马共和国",
+      "Panama",
+      "Republic of Panama",
+      "PA",
+      "República de Panamá",
+      "Panama City"
+    ],
+    "position": [
+      27.778,
+      40.4
+    ]
+  },
+  {
+    "code": "BH",
+    "name": "巴林",
+    "aliases": [
+      "巴林",
+      "巴林王国",
+      "Bahrain",
+      "Kingdom of Bahrain",
+      "BH",
+      "Mamlakat al-Baḥrayn",
+      "Manama"
+    ],
+    "position": [
+      64.042,
+      33.6
+    ]
+  },
+  {
+    "code": "BR",
+    "name": "巴西",
+    "aliases": [
+      "巴西",
+      "巴西联邦共和国",
+      "Brazil",
+      "Federative Republic of Brazil",
+      "BR",
+      "Brasil",
+      "República Federativa do Brasil",
+      "Brasília"
+    ],
+    "position": [
+      34.722,
+      48.0
+    ]
+  },
+  {
+    "code": "BF",
+    "name": "布基纳法索",
+    "aliases": [
+      "布基纳法索",
+      "Burkina Faso",
+      "BF",
+      "Ouagadougou"
+    ],
+    "position": [
+      49.444,
+      38.8
+    ]
+  },
+  {
+    "code": "BV",
+    "name": "布维岛",
+    "aliases": [
+      "布维岛",
+      "Bouvet Island",
+      "BV",
+      "Bouvetøya",
+      "Bouvet-øya"
+    ],
+    "position": [
+      50.93,
+      65.768
+    ]
+  },
+  {
+    "code": "BI",
+    "name": "布隆迪",
+    "aliases": [
+      "布隆迪",
+      "布隆迪共和国",
+      "Burundi",
+      "Republic of Burundi",
+      "BI",
+      "Republika y'Uburundi",
+      "République du Burundi",
+      "Gitega"
+    ],
+    "position": [
+      58.333,
+      45.4
+    ]
+  },
+  {
+    "code": "GR",
+    "name": "希腊",
+    "aliases": [
+      "希腊",
+      "希腊共和国",
+      "Greece",
+      "Hellenic Republic",
+      "GR",
+      "Elláda",
+      "Ελληνική Δημοκρατία",
+      "Athens"
+    ],
+    "position": [
+      56.111,
+      28.4
+    ]
+  },
+  {
+    "code": "PW",
+    "name": "帕劳",
+    "aliases": [
+      "帕劳",
+      "帕劳共和国",
+      "Palau",
+      "Republic of Palau",
+      "PW",
+      "Beluu er a Belau",
+      "Ngerulmud"
+    ],
+    "position": [
+      87.361,
+      41.0
+    ]
+  },
+  {
+    "code": "CK",
+    "name": "库克群岛",
+    "aliases": [
+      "库克群岛",
+      "Cook Islands",
+      "CK",
+      "Kūki 'Āirani",
+      "Avarua"
+    ],
+    "position": [
+      5.62,
+      52.493
+    ]
+  },
+  {
+    "code": "CW",
+    "name": "库拉索",
+    "aliases": [
+      "库拉索",
+      "Curaçao",
+      "Country of Curaçao",
+      "CW",
+      "Curacao",
+      "Kòrsou",
+      "Land Curaçao",
+      "Pais Kòrsou",
+      "Willemstad"
+    ],
+    "position": [
+      30.852,
+      39.153
+    ]
+  },
+  {
+    "code": "KY",
+    "name": "开曼群岛",
+    "aliases": [
+      "开曼群岛",
+      "Cayman Islands",
+      "KY",
+      "George Town"
+    ],
+    "position": [
+      27.429,
+      36.275
+    ]
+  },
+  {
+    "code": "DE",
+    "name": "德国",
+    "aliases": [
+      "德国",
+      "德意志联邦共和国",
+      "Germany",
+      "Federal Republic of Germany",
+      "DE",
+      "Bundesrepublik Deutschland",
+      "Berlin"
+    ],
+    "position": [
+      52.5,
+      23.6
+    ]
+  },
+  {
+    "code": "IT",
+    "name": "意大利",
+    "aliases": [
+      "意大利",
+      "意大利共和国",
+      "Italy",
+      "Italian Republic",
+      "IT",
+      "Repubblica italiana",
+      "Rome"
+    ],
+    "position": [
+      53.565,
+      26.867
+    ]
+  },
+  {
+    "code": "SB",
+    "name": "所罗门群岛",
+    "aliases": [
+      "所罗门群岛",
+      "Solomon Islands",
+      "SB",
+      "Honiara"
+    ],
+    "position": [
+      94.167,
+      47.2
+    ]
+  },
+  {
+    "code": "TK",
+    "name": "托克劳",
+    "aliases": [
+      "托克劳",
+      "Tokelau",
+      "TK",
+      "Fakaofo"
+    ],
+    "position": [
+      2.222,
+      47.6
+    ]
+  },
+  {
+    "code": "LV",
+    "name": "拉脱维亚",
+    "aliases": [
+      "拉脱维亚",
+      "拉脱维亚共和国",
+      "Latvia",
+      "Republic of Latvia",
+      "LV",
+      "Latvijas Republika",
+      "Riga"
+    ],
+    "position": [
+      56.944,
+      21.2
+    ]
+  },
+  {
+    "code": "NO",
+    "name": "挪威",
+    "aliases": [
+      "挪威",
+      "挪威王国",
+      "Norway",
+      "Kingdom of Norway",
+      "NO",
+      "Norge",
+      "Noreg",
+      "Kongeriket Norge",
+      "Kongeriket Noreg",
+      "Oslo"
+    ],
+    "position": [
+      52.778,
+      19.2
+    ]
+  },
+  {
+    "code": "CZ",
+    "name": "捷克",
+    "aliases": [
+      "捷克",
+      "捷克共和国",
+      "Czechia",
+      "Czech Republic",
+      "CZ",
+      "Česká republika",
+      "Česko",
+      "Prague"
+    ],
+    "position": [
+      54.306,
+      24.1
+    ]
+  },
+  {
+    "code": "MD",
+    "name": "摩尔多瓦",
+    "aliases": [
+      "摩尔多瓦",
+      "摩尔多瓦共和国",
+      "Moldova",
+      "Republic of Moldova",
+      "MD",
+      "Moldova, Republic of",
+      "Republica Moldova",
+      "Chișinău"
+    ],
+    "position": [
+      58.056,
+      25.2
+    ]
+  },
+  {
+    "code": "MA",
+    "name": "摩洛哥",
+    "aliases": [
+      "摩洛哥",
+      "摩洛哥王国",
+      "Morocco",
+      "Kingdom of Morocco",
+      "MA",
+      "Al-Mamlakah al-Maġribiyah",
+      "Rabat"
+    ],
+    "position": [
+      48.611,
+      31.2
+    ]
+  },
+  {
+    "code": "MC",
+    "name": "摩纳哥",
+    "aliases": [
+      "摩纳哥",
+      "摩纳哥公国",
+      "Monaco",
+      "Principality of Monaco",
+      "MC",
+      "Principauté de Monaco"
+    ],
+    "position": [
+      52.056,
+      26.507
+    ]
+  },
+  {
+    "code": "BN",
+    "name": "文莱",
+    "aliases": [
+      "文莱",
+      "文莱和平之国",
+      "Brunei",
+      "Nation of Brunei, Abode of Peace",
+      "BN",
+      "Brunei Darussalam",
+      "Nation of Brunei",
+      "the Abode of Peace",
+      "Bandar Seri Begawan"
+    ],
+    "position": [
+      81.852,
+      42.2
+    ]
+  },
+  {
+    "code": "FJ",
+    "name": "斐济",
+    "aliases": [
+      "斐济",
+      "斐济共和国",
+      "Fiji",
+      "Republic of Fiji",
+      "FJ",
+      "Viti",
+      "Matanitu ko Viti",
+      "Fijī Gaṇarājya",
+      "Suva"
+    ],
+    "position": [
+      98,
+      51.085
+    ]
+  },
+  {
+    "code": "SZ",
+    "name": "斯威士兰",
+    "aliases": [
+      "斯威士兰",
+      "斯威士兰王国",
+      "Eswatini",
+      "Kingdom of Eswatini",
+      "SZ",
+      "Swaziland",
+      "weSwatini",
+      "Swatini",
+      "Ngwane",
+      "Umbuso weSwatini",
+      "Mbabane"
+    ],
+    "position": [
+      58.75,
+      54.6
+    ]
+  },
+  {
+    "code": "SK",
+    "name": "斯洛伐克",
+    "aliases": [
+      "斯洛伐克",
+      "斯洛伐克共和国",
+      "Slovakia",
+      "Slovak Republic",
+      "SK",
+      "Slovenská republika",
+      "Bratislava"
+    ],
+    "position": [
+      55.417,
+      24.533
+    ]
+  },
+  {
+    "code": "SI",
+    "name": "斯洛文尼亚",
+    "aliases": [
+      "斯洛文尼亚",
+      "斯洛文尼亚共和国",
+      "Slovenia",
+      "Republic of Slovenia",
+      "SI",
+      "Republika Slovenija",
+      "Ljubljana"
+    ],
+    "position": [
+      54.116,
+      25.553
+    ]
+  },
+  {
+    "code": "SJ",
+    "name": "斯瓦尔巴特",
+    "aliases": [
+      "斯瓦尔巴特",
+      "Svalbard and Jan Mayen",
+      "Svalbard og Jan Mayen",
+      "SJ",
+      "Svalbard and Jan Mayen Islands",
+      "Longyearbyen"
+    ],
+    "position": [
+      55.556,
+      12.8
+    ]
+  },
+  {
+    "code": "LK",
+    "name": "斯里兰卡",
+    "aliases": [
+      "斯里兰卡",
+      "斯里兰卡民主社会主义共和国",
+      "Sri Lanka",
+      "Democratic Socialist Republic of Sri Lanka",
+      "LK",
+      "ilaṅkai",
+      "Sri Jayawardenepura Kotte"
+    ],
+    "position": [
+      72.5,
+      41.2
+    ]
+  },
+  {
+    "code": "SG",
+    "name": "新加坡",
+    "aliases": [
+      "新加坡",
+      "Singapore",
+      "Republic of Singapore",
+      "SG",
+      "Singapura",
+      "Republik Singapura",
+      "新加坡共和国"
+    ],
+    "position": [
+      78.833,
+      43.453
+    ]
+  },
+  {
+    "code": "NC",
+    "name": "新喀里多尼亚",
+    "aliases": [
+      "新喀里多尼亚",
+      "New Caledonia",
+      "NC",
+      "Nouméa"
+    ],
+    "position": [
+      95.972,
+      52.6
+    ]
+  },
+  {
+    "code": "NZ",
+    "name": "新西兰",
+    "aliases": [
+      "新西兰",
+      "New Zealand",
+      "NZ",
+      "Aotearoa",
+      "Wellington"
+    ],
+    "position": [
+      98,
+      60.4
+    ]
+  },
+  {
+    "code": "JP",
+    "name": "日本",
+    "aliases": [
+      "日本",
+      "日本国",
+      "Japan",
+      "JP",
+      "Nippon",
+      "Nihon",
+      "Tokyo"
+    ],
+    "position": [
+      88.333,
+      29.6
+    ]
+  },
+  {
+    "code": "CL",
+    "name": "智利",
+    "aliases": [
+      "智利",
+      "智利共和国",
+      "Chile",
+      "Republic of Chile",
+      "CL",
+      "República de Chile",
+      "Santiago"
+    ],
+    "position": [
+      30.278,
+      56.0
+    ]
+  },
+  {
+    "code": "KP",
+    "name": "朝鲜",
+    "aliases": [
+      "朝鲜",
+      "平壤",
+      "朝鲜人民民主共和国",
+      "North Korea",
+      "Democratic People's Republic of Korea",
+      "KP",
+      "DPRK",
+      "조선민주주의인민공화국",
+      "Chosŏn Minjujuŭi Inmin Konghwaguk",
+      "Korea, Democratic People's Republic of",
+      "북한",
+      "북조선",
+      "Pyongyang"
+    ],
+    "position": [
+      85.278,
+      28.0
+    ]
+  },
+  {
+    "code": "KH",
+    "name": "柬埔寨",
+    "aliases": [
+      "柬埔寨",
+      "柬埔寨王国",
+      "Cambodia",
+      "Kingdom of Cambodia",
+      "KH",
+      "Phnom Penh"
+    ],
+    "position": [
+      79.167,
+      38.8
+    ]
+  },
+  {
+    "code": "GG",
+    "name": "根西岛",
+    "aliases": [
+      "根西岛",
+      "Guernsey",
+      "Bailiwick of Guernsey",
+      "GG",
+      "Bailliage de Guernesey",
+      "St. Peter Port"
+    ],
+    "position": [
+      49.282,
+      24.213
+    ]
+  },
+  {
+    "code": "GD",
+    "name": "格林纳达",
+    "aliases": [
+      "格林纳达",
+      "Grenada",
+      "GD",
+      "St. George's"
+    ],
+    "position": [
+      32.87,
+      39.153
+    ]
+  },
+  {
+    "code": "GL",
+    "name": "格陵兰",
+    "aliases": [
+      "格陵兰",
+      "Greenland",
+      "GL",
+      "Grønland",
+      "Nuuk"
+    ],
+    "position": [
+      38.889,
+      15.2
+    ]
+  },
+  {
+    "code": "GE",
+    "name": "格鲁吉亚",
+    "aliases": [
+      "格鲁吉亚",
+      "Georgia",
+      "GE",
+      "Sakartvelo",
+      "Tbilisi"
+    ],
+    "position": [
+      62.083,
+      27.2
+    ]
+  },
+  {
+    "code": "VA",
+    "name": "梵蒂冈",
+    "aliases": [
+      "梵蒂冈",
+      "梵蒂冈城国",
+      "Vatican City",
+      "Vatican City State",
+      "VA",
+      "Holy See (Vatican City State)",
+      "Stato della Città del Vaticano"
+    ],
+    "position": [
+      53.458,
+      27.24
+    ]
+  },
+  {
+    "code": "BE",
+    "name": "比利时",
+    "aliases": [
+      "比利时",
+      "比利时王国",
+      "Belgium",
+      "Kingdom of Belgium",
+      "BE",
+      "België",
+      "Belgie",
+      "Belgien",
+      "Belgique",
+      "Koninkrijk België",
+      "Royaume de Belgique",
+      "Königreich Belgien",
+      "Brussels"
+    ],
+    "position": [
+      51.111,
+      23.667
+    ]
+  },
+  {
+    "code": "MR",
+    "name": "毛里塔尼亚",
+    "aliases": [
+      "毛里塔尼亚",
+      "毛里塔尼亚伊斯兰共和国",
+      "Mauritania",
+      "Islamic Republic of Mauritania",
+      "MR",
+      "al-Jumhūriyyah al-ʾIslāmiyyah al-Mūrītāniyyah",
+      "Nouakchott"
+    ],
+    "position": [
+      46.667,
+      36.0
+    ]
+  },
+  {
+    "code": "MU",
+    "name": "毛里求斯",
+    "aliases": [
+      "毛里求斯",
+      "毛里求斯共和国",
+      "Mauritius",
+      "Republic of Mauritius",
+      "MU",
+      "République de Maurice",
+      "Port Louis"
+    ],
+    "position": [
+      65.986,
+      52.113
+    ]
+  },
+  {
+    "code": "TO",
+    "name": "汤加",
+    "aliases": [
+      "汤加",
+      "汤加王国",
+      "Tonga",
+      "Kingdom of Tonga",
+      "TO",
+      "Nuku'alofa"
+    ],
+    "position": [
+      2,
+      52.0
+    ]
+  },
+  {
+    "code": "SA",
+    "name": "沙特阿拉伯",
+    "aliases": [
+      "沙特阿拉伯",
+      "沙特阿拉伯王国",
+      "Saudi Arabia",
+      "Kingdom of Saudi Arabia",
+      "Saudi",
+      "SA",
+      "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah",
+      "Riyadh"
+    ],
+    "position": [
+      62.5,
+      34.0
+    ]
+  },
+  {
+    "code": "FR",
+    "name": "法国",
+    "aliases": [
+      "法国",
+      "法兰西共和国",
+      "France",
+      "French Republic",
+      "FR",
+      "République française",
+      "Paris"
+    ],
+    "position": [
+      50.556,
+      25.6
+    ]
+  },
+  {
+    "code": "TF",
+    "name": "法国南部和南极土地",
+    "aliases": [
+      "法国南部和南极土地",
+      "French Southern and Antarctic Lands",
+      "Territory of the French Southern and Antarctic Lands",
+      "TF",
+      "French Southern Territories",
+      "Port-aux-Français"
+    ],
+    "position": [
+      69.213,
+      63.7
+    ]
+  },
+  {
+    "code": "GF",
+    "name": "法属圭亚那",
+    "aliases": [
+      "法属圭亚那",
+      "French Guiana",
+      "Guiana",
+      "GF",
+      "Guyane",
+      "Cayenne"
+    ],
+    "position": [
+      35.278,
+      42.4
+    ]
+  },
+  {
+    "code": "PF",
+    "name": "法属波利尼西亚",
+    "aliases": [
+      "法属波利尼西亚",
+      "French Polynesia",
+      "PF",
+      "Polynésie française",
+      "Pōrīnetia Farāni",
+      "Papeetē"
+    ],
+    "position": [
+      8.498,
+      51.072
+    ]
+  },
+  {
+    "code": "FO",
+    "name": "法罗群岛",
+    "aliases": [
+      "法罗群岛",
+      "Faroe Islands",
+      "FO",
+      "Føroyar",
+      "Færøerne",
+      "Tórshavn"
+    ],
+    "position": [
+      48.056,
+      19.2
+    ]
+  },
+  {
+    "code": "PL",
+    "name": "波兰",
+    "aliases": [
+      "波兰",
+      "波兰共和国",
+      "Poland",
+      "Republic of Poland",
+      "PL",
+      "Rzeczpospolita Polska",
+      "Warsaw"
+    ],
+    "position": [
+      55.556,
+      23.2
+    ]
+  },
+  {
+    "code": "PR",
+    "name": "波多黎各",
+    "aliases": [
+      "波多黎各",
+      "波多黎各联邦",
+      "Puerto Rico",
+      "Commonwealth of Puerto Rico",
+      "PR",
+      "Estado Libre Asociado de Puerto Rico",
+      "San Juan"
+    ],
+    "position": [
+      31.528,
+      36.7
+    ]
+  },
+  {
+    "code": "BA",
+    "name": "波斯尼亚和黑塞哥维那",
+    "aliases": [
+      "波斯尼亚和黑塞哥维那",
+      "Bosnia and Herzegovina",
+      "BA",
+      "Bosnia-Herzegovina",
+      "Босна и Херцеговина",
+      "Sarajevo"
+    ],
+    "position": [
+      55.0,
+      26.4
+    ]
+  },
+  {
+    "code": "TH",
+    "name": "泰国",
+    "aliases": [
+      "泰国",
+      "泰王国",
+      "Thailand",
+      "Kingdom of Thailand",
+      "TH",
+      "Prathet",
+      "Thai",
+      "ราชอาณาจักรไทย",
+      "Ratcha Anachak Thai",
+      "Bangkok"
+    ],
+    "position": [
+      77.778,
+      38.0
+    ]
+  },
+  {
+    "code": "JE",
+    "name": "泽西岛",
+    "aliases": [
+      "泽西岛",
+      "Jersey",
+      "Bailiwick of Jersey",
+      "JE",
+      "Bailliage de Jersey",
+      "Bailliage dé Jèrri",
+      "Saint Helier"
+    ],
+    "position": [
+      49.398,
+      24.3
+    ]
+  },
+  {
+    "code": "ZW",
+    "name": "津巴布韦",
+    "aliases": [
+      "津巴布韦",
+      "津巴布韦共和国",
+      "Zimbabwe",
+      "Republic of Zimbabwe",
+      "ZW",
+      "Harare"
+    ],
+    "position": [
+      58.333,
+      52.0
+    ]
+  },
+  {
+    "code": "HN",
+    "name": "洪都拉斯",
+    "aliases": [
+      "洪都拉斯",
+      "洪都拉斯共和国",
+      "Honduras",
+      "Republic of Honduras",
+      "HN",
+      "República de Honduras",
+      "Tegucigalpa"
+    ],
+    "position": [
+      25.972,
+      38.0
+    ]
+  },
+  {
+    "code": "HT",
+    "name": "海地",
+    "aliases": [
+      "海地",
+      "海地共和国",
+      "Haiti",
+      "Republic of Haiti",
+      "HT",
+      "République d'Haïti",
+      "Repiblik Ayiti",
+      "Port-au-Prince"
+    ],
+    "position": [
+      29.884,
+      36.4
+    ]
+  },
+  {
+    "code": "AU",
+    "name": "澳大利亚",
+    "aliases": [
+      "澳大利亚",
+      "澳大利亚联邦",
+      "Australia",
+      "Commonwealth of Australia",
+      "AU",
+      "Canberra"
+    ],
+    "position": [
+      86.944,
+      54.8
+    ]
+  },
+  {
+    "code": "IE",
+    "name": "爱尔兰",
+    "aliases": [
+      "爱尔兰",
+      "爱尔兰共和国",
+      "Ireland",
+      "Republic of Ireland",
+      "IE",
+      "Éire",
+      "Poblacht na hÉireann",
+      "Dublin"
+    ],
+    "position": [
+      47.778,
+      22.8
+    ]
+  },
+  {
+    "code": "EE",
+    "name": "爱沙尼亚",
+    "aliases": [
+      "爱沙尼亚",
+      "爱沙尼亚共和国",
+      "Estonia",
+      "Republic of Estonia",
+      "EE",
+      "Eesti",
+      "Eesti Vabariik",
+      "Tallinn"
+    ],
+    "position": [
+      57.222,
+      20.4
+    ]
+  },
+  {
+    "code": "JM",
+    "name": "牙买加",
+    "aliases": [
+      "牙买加",
+      "Jamaica",
+      "JM",
+      "Kingston"
+    ],
+    "position": [
+      28.472,
+      36.7
+    ]
+  },
+  {
+    "code": "TC",
+    "name": "特克斯和凯科斯群岛",
+    "aliases": [
+      "特克斯和凯科斯群岛",
+      "Turks and Caicos Islands",
+      "TC",
+      "Cockburn Town"
+    ],
+    "position": [
+      30.116,
+      35.3
+    ]
+  },
+  {
+    "code": "TT",
+    "name": "特立尼达和多巴哥",
+    "aliases": [
+      "特立尼达和多巴哥",
+      "特立尼达和多巴哥共和国",
+      "Trinidad and Tobago",
+      "Republic of Trinidad and Tobago",
+      "TT",
+      "Port of Spain"
+    ],
+    "position": [
+      32.994,
+      39.723
+    ]
+  },
+  {
+    "code": "BO",
+    "name": "玻利维亚",
+    "aliases": [
+      "玻利维亚",
+      "多民族玻利维亚国",
+      "Bolivia",
+      "Plurinational State of Bolivia",
+      "BO",
+      "Buliwya",
+      "Wuliwya",
+      "Bolivia, Plurinational State of",
+      "Estado Plurinacional de Bolivia",
+      "Buliwya Mamallaqta",
+      "Wuliwya Suyu",
+      "Tetã Volívia",
+      "Sucre"
+    ],
+    "position": [
+      31.944,
+      50.8
+    ]
+  },
+  {
+    "code": "NR",
+    "name": "瑙鲁",
+    "aliases": [
+      "瑙鲁",
+      "瑙鲁共和国",
+      "Nauru",
+      "Republic of Nauru",
+      "NR",
+      "Naoero",
+      "Pleasant Island",
+      "Ripublik Naoero",
+      "Yaren"
+    ],
+    "position": [
+      96.366,
+      44.213
+    ]
+  },
+  {
+    "code": "SE",
+    "name": "瑞典",
+    "aliases": [
+      "瑞典",
+      "瑞典王国",
+      "Sweden",
+      "Kingdom of Sweden",
+      "SE",
+      "Konungariket Sverige",
+      "Stockholm"
+    ],
+    "position": [
+      54.167,
+      19.2
+    ]
+  },
+  {
+    "code": "CH",
+    "name": "瑞士",
+    "aliases": [
+      "瑞士",
+      "瑞士联邦",
+      "Switzerland",
+      "Swiss Confederation",
+      "CH",
+      "Schweiz",
+      "Suisse",
+      "Svizzera",
+      "Svizra",
+      "Bern"
+    ],
+    "position": [
+      52.222,
+      25.2
+    ]
+  },
+  {
+    "code": "GP",
+    "name": "瓜德罗普岛",
+    "aliases": [
+      "瓜德罗普岛",
+      "Guadeloupe",
+      "GP",
+      "Gwadloup",
+      "Basse-Terre"
+    ],
+    "position": [
+      32.894,
+      37.5
+    ]
+  },
+  {
+    "code": "WF",
+    "name": "瓦利斯和富图纳群岛",
+    "aliases": [
+      "瓦利斯和富图纳群岛",
+      "Wallis and Futuna",
+      "Territory of the Wallis and Futuna Islands",
+      "WF",
+      "Territoire des îles Wallis et Futuna",
+      "Mata-Utu"
+    ],
+    "position": [
+      2,
+      49.32
+    ]
+  },
+  {
+    "code": "VU",
+    "name": "瓦努阿图",
+    "aliases": [
+      "瓦努阿图",
+      "瓦努阿图共和国",
+      "Vanuatu",
+      "Republic of Vanuatu",
+      "VU",
+      "Ripablik blong Vanuatu",
+      "République de Vanuatu",
+      "Port Vila"
+    ],
+    "position": [
+      96.389,
+      50.4
+    ]
+  },
+  {
+    "code": "RE",
+    "name": "留尼旺岛",
+    "aliases": [
+      "留尼旺岛",
+      "Réunion",
+      "Réunion Island",
+      "RE",
+      "Reunion",
+      "Saint-Denis"
+    ],
+    "position": [
+      65.417,
+      52.46
+    ]
+  },
+  {
+    "code": "BY",
+    "name": "白俄罗斯",
+    "aliases": [
+      "白俄罗斯",
+      "白俄罗斯共和国",
+      "Belarus",
+      "Republic of Belarus",
+      "BY",
+      "Bielaruś",
+      "Белоруссия",
+      "Республика Белоруссия",
+      "Minsk"
+    ],
+    "position": [
+      57.778,
+      22.8
+    ]
+  },
+  {
+    "code": "BM",
+    "name": "百慕大",
+    "aliases": [
+      "百慕大",
+      "Bermuda",
+      "BM",
+      "The Islands of Bermuda",
+      "The Bermudas",
+      "Somers Isles",
+      "Hamilton"
+    ],
+    "position": [
+      32.014,
+      31.067
+    ]
+  },
+  {
+    "code": "PN",
+    "name": "皮特凯恩群岛",
+    "aliases": [
+      "皮特凯恩群岛",
+      "Pitcairn Islands",
+      "Pitcairn Group of Islands",
+      "PN",
+      "Pitcairn",
+      "Pitcairn Henderson Ducie and Oeno Islands",
+      "Adamstown"
+    ],
+    "position": [
+      13.861,
+      54.027
+    ]
+  },
+  {
+    "code": "GI",
+    "name": "直布罗陀",
+    "aliases": [
+      "直布罗陀",
+      "Gibraltar",
+      "GI"
+    ],
+    "position": [
+      48.514,
+      29.547
+    ]
+  },
+  {
+    "code": "FK",
+    "name": "福克兰群岛",
+    "aliases": [
+      "福克兰群岛",
+      "Falkland Islands",
+      "FK",
+      "Islas Malvinas",
+      "Falkland Islands (Malvinas)",
+      "Stanley"
+    ],
+    "position": [
+      33.611,
+      64.7
+    ]
+  },
+  {
+    "code": "KW",
+    "name": "科威特",
+    "aliases": [
+      "科威特",
+      "科威特国",
+      "Kuwait",
+      "State of Kuwait",
+      "KW",
+      "Dawlat al-Kuwait",
+      "Kuwait City"
+    ],
+    "position": [
+      62.708,
+      32.2
+    ]
+  },
+  {
+    "code": "KM",
+    "name": "科摩罗",
+    "aliases": [
+      "科摩罗",
+      "科摩罗联盟",
+      "Comoros",
+      "Union of the Comoros",
+      "KM",
+      "Union des Comores",
+      "Udzima wa Komori",
+      "al-Ittiḥād al-Qumurī",
+      "Moroni"
+    ],
+    "position": [
+      62.292,
+      48.867
+    ]
+  },
+  {
+    "code": "CI",
+    "name": "科特迪瓦",
+    "aliases": [
+      "科特迪瓦",
+      "科特迪瓦共和国",
+      "Ivory Coast",
+      "Republic of Côte d'Ivoire",
+      "CI",
+      "Côte d'Ivoire",
+      "République de Côte d'Ivoire",
+      "Yamoussoukro"
+    ],
+    "position": [
+      48.611,
+      40.8
+    ]
+  },
+  {
+    "code": "CC",
+    "name": "科科斯",
+    "aliases": [
+      "科科斯",
+      "Cocos (Keeling) Islands",
+      "Territory of the Cocos (Keeling) Islands",
+      "CC",
+      "Keeling Islands",
+      "Cocos Islands",
+      "West Island"
+    ],
+    "position": [
+      76.909,
+      48.866
+    ]
+  },
+  {
+    "code": "XK",
+    "name": "科索沃",
+    "aliases": [
+      "科索沃",
+      "科索沃共和国",
+      "Kosovo",
+      "Republic of Kosovo",
+      "XK",
+      "Република Косово",
+      "Pristina"
+    ],
+    "position": [
+      55.88,
+      26.933
+    ]
+  },
+  {
+    "code": "PE",
+    "name": "秘鲁",
+    "aliases": [
+      "秘鲁",
+      "秘鲁共和国",
+      "Peru",
+      "Republic of Peru",
+      "PE",
+      "República del Perú",
+      "Lima"
+    ],
+    "position": [
+      28.889,
+      48.0
+    ]
+  },
+  {
+    "code": "TN",
+    "name": "突尼斯",
+    "aliases": [
+      "突尼斯",
+      "突尼斯共和国",
+      "Tunisia",
+      "Tunisian Republic",
+      "TN",
+      "Republic of Tunisia",
+      "al-Jumhūriyyah at-Tūnisiyyah",
+      "Tunis"
+    ],
+    "position": [
+      52.5,
+      30.4
+    ]
+  },
+  {
+    "code": "LT",
+    "name": "立陶宛",
+    "aliases": [
+      "立陶宛",
+      "立陶宛共和国",
+      "Lithuania",
+      "Republic of Lithuania",
+      "LT",
+      "Lietuvos Respublika",
+      "Vilnius"
+    ],
+    "position": [
+      56.667,
+      21.6
+    ]
+  },
+  {
+    "code": "SO",
+    "name": "索马里",
+    "aliases": [
+      "索马里",
+      "索马里共和国",
+      "Somalia",
+      "Federal Republic of Somalia",
+      "SO",
+      "aṣ-Ṣūmāl",
+      "Jamhuuriyadda Federaalka Soomaaliya",
+      "Jumhūriyyat aṣ-Ṣūmāl al-Fiderāliyya",
+      "Mogadishu"
+    ],
+    "position": [
+      63.611,
+      40.0
+    ]
+  },
+  {
+    "code": "JO",
+    "name": "约旦",
+    "aliases": [
+      "约旦",
+      "约旦哈希姆王国",
+      "Jordan",
+      "Hashemite Kingdom of Jordan",
+      "JO",
+      "al-Mamlakah al-Urdunīyah al-Hāshimīyah",
+      "Amman"
+    ],
+    "position": [
+      60.0,
+      31.6
+    ]
+  },
+  {
+    "code": "NA",
+    "name": "纳米比亚",
+    "aliases": [
+      "纳米比亚",
+      "纳米比亚共和国",
+      "Namibia",
+      "Republic of Namibia",
+      "NA",
+      "Namibië",
+      "Windhoek"
+    ],
+    "position": [
+      54.722,
+      52.8
+    ]
+  },
+  {
+    "code": "NU",
+    "name": "纽埃",
+    "aliases": [
+      "纽埃",
+      "Niue",
+      "NU",
+      "Alofi"
+    ],
+    "position": [
+      2.815,
+      51.613
+    ]
+  },
+  {
+    "code": "MM",
+    "name": "缅甸",
+    "aliases": [
+      "缅甸",
+      "缅甸联邦共和国",
+      "Myanmar",
+      "Republic of the Union of Myanmar",
+      "MM",
+      "Burma",
+      "Pyidaunzu Thanmăda Myăma Nainngandaw",
+      "Naypyidaw"
+    ],
+    "position": [
+      77.222,
+      35.2
+    ]
+  },
+  {
+    "code": "RO",
+    "name": "罗马尼亚",
+    "aliases": [
+      "罗马尼亚",
+      "Romania",
+      "RO",
+      "Rumania",
+      "Roumania",
+      "România",
+      "Bucharest"
+    ],
+    "position": [
+      56.944,
+      25.6
+    ]
+  },
+  {
+    "code": "US",
+    "name": "美国",
+    "aliases": [
+      "美国",
+      "美方",
+      "华盛顿",
+      "纽约",
+      "洛杉矶",
+      "美利坚合众国",
+      "United States",
+      "United States of America",
+      "US",
+      "USA",
+      "Washington, D.C."
+    ],
+    "position": [
+      23.056,
+      28.8
+    ]
+  },
+  {
+    "code": "UM",
+    "name": "美国本土外小岛屿",
+    "aliases": [
+      "美国本土外小岛屿",
+      "United States Minor Outlying Islands",
+      "UM",
+      "Washington DC"
+    ],
+    "position": [
+      96.287,
+      36.28
+    ]
+  },
+  {
+    "code": "VI",
+    "name": "美属维尔京群岛",
+    "aliases": [
+      "美属维尔京群岛",
+      "United States Virgin Islands",
+      "Virgin Islands of the United States",
+      "VI",
+      "Virgin Islands, U.S.",
+      "Charlotte Amalie"
+    ],
+    "position": [
+      31.963,
+      36.66
+    ]
+  },
+  {
+    "code": "AS",
+    "name": "美属萨摩亚",
+    "aliases": [
+      "美属萨摩亚",
+      "American Samoa",
+      "AS",
+      "Amerika Sāmoa",
+      "Amelika Sāmoa",
+      "Sāmoa Amelika",
+      "Pago Pago"
+    ],
+    "position": [
+      2.778,
+      49.733
+    ]
+  },
+  {
+    "code": "LA",
+    "name": "老挝",
+    "aliases": [
+      "老挝",
+      "老挝人民民主共和国",
+      "Laos",
+      "Lao People's Democratic Republic",
+      "LA",
+      "Lao",
+      "Sathalanalat Paxathipatai Paxaxon Lao",
+      "Vientiane"
+    ],
+    "position": [
+      79.167,
+      36.8
+    ]
+  },
+  {
+    "code": "KE",
+    "name": "肯尼亚",
+    "aliases": [
+      "肯尼亚",
+      "肯尼亚共和国",
+      "Kenya",
+      "Republic of Kenya",
+      "KE",
+      "Jamhuri ya Kenya",
+      "Nairobi"
+    ],
+    "position": [
+      60.556,
+      43.6
+    ]
+  },
+  {
+    "code": "FI",
+    "name": "芬兰",
+    "aliases": [
+      "芬兰",
+      "芬兰共和国",
+      "Finland",
+      "Republic of Finland",
+      "FI",
+      "Suomi",
+      "Suomen tasavalta",
+      "Republiken Finland",
+      "Helsinki"
+    ],
+    "position": [
+      57.222,
+      18.4
+    ]
+  },
+  {
+    "code": "SD",
+    "name": "苏丹",
+    "aliases": [
+      "苏丹",
+      "苏丹共和国",
+      "Sudan",
+      "Republic of the Sudan",
+      "SD",
+      "Jumhūrīyat as-Sūdān",
+      "Khartoum"
+    ],
+    "position": [
+      58.333,
+      38.0
+    ]
+  },
+  {
+    "code": "SR",
+    "name": "苏里南",
+    "aliases": [
+      "苏里南",
+      "苏里南共和国",
+      "Suriname",
+      "Republic of Suriname",
+      "SR",
+      "Sarnam",
+      "Sranangron",
+      "Republiek Suriname",
+      "Paramaribo"
+    ],
+    "position": [
+      34.444,
+      42.4
+    ]
+  },
+  {
+    "code": "GB",
+    "name": "英国",
+    "aliases": [
+      "英国",
+      "伦敦",
+      "英方",
+      "大不列颠及北爱尔兰联合王国",
+      "United Kingdom",
+      "United Kingdom of Great Britain and Northern Ireland",
+      "GB",
+      "UK",
+      "Great Britain",
+      "London"
+    ],
+    "position": [
+      49.444,
+      22.4
+    ]
+  },
+  {
+    "code": "IO",
+    "name": "英属印度洋领地",
+    "aliases": [
+      "英属印度洋领地",
+      "British Indian Ocean Territory",
+      "IO",
+      "Diego Garcia"
+    ],
+    "position": [
+      69.861,
+      46.4
+    ]
+  },
+  {
+    "code": "VG",
+    "name": "英属维尔京群岛",
+    "aliases": [
+      "英属维尔京群岛",
+      "British Virgin Islands",
+      "Virgin Islands",
+      "VG",
+      "Virgin Islands, British",
+      "Road Town"
+    ],
+    "position": [
+      32.049,
+      36.627
+    ]
+  },
+  {
+    "code": "NL",
+    "name": "荷兰",
+    "aliases": [
+      "荷兰",
+      "Netherlands",
+      "Kingdom of the Netherlands",
+      "NL",
+      "Holland",
+      "Nederland",
+      "The Netherlands",
+      "Amsterdam"
+    ],
+    "position": [
+      51.597,
+      23.0
+    ]
+  },
+  {
+    "code": "BQ",
+    "name": "荷蘭加勒比區",
+    "aliases": [
+      "荷蘭加勒比區",
+      "Caribbean Netherlands",
+      "Bonaire, Sint Eustatius and Saba",
+      "BES islands",
+      "Kralendijk"
+    ],
+    "position": [
+      31.042,
+      39.128
+    ]
+  },
+  {
+    "code": "MZ",
+    "name": "莫桑比克",
+    "aliases": [
+      "莫桑比克",
+      "莫桑比克共和国",
+      "Mozambique",
+      "Republic of Mozambique",
+      "MZ",
+      "República de Moçambique",
+      "Maputo"
+    ],
+    "position": [
+      59.722,
+      51.3
+    ]
+  },
+  {
+    "code": "LS",
+    "name": "莱索托",
+    "aliases": [
+      "莱索托",
+      "莱索托王国",
+      "Lesotho",
+      "Kingdom of Lesotho",
+      "LS",
+      "Muso oa Lesotho",
+      "Maseru"
+    ],
+    "position": [
+      57.917,
+      55.8
+    ]
+  },
+  {
+    "code": "PH",
+    "name": "菲律宾",
+    "aliases": [
+      "菲律宾",
+      "菲律宾共和国",
+      "Philippines",
+      "Republic of the Philippines",
+      "PH",
+      "Repúblika ng Pilipinas",
+      "Manila"
+    ],
+    "position": [
+      83.889,
+      38.8
+    ]
+  },
+  {
+    "code": "SV",
+    "name": "萨尔瓦多",
+    "aliases": [
+      "萨尔瓦多",
+      "萨尔瓦多共和国",
+      "El Salvador",
+      "Republic of El Salvador",
+      "SV",
+      "República de El Salvador",
+      "San Salvador"
+    ],
+    "position": [
+      25.301,
+      38.467
+    ]
+  },
+  {
+    "code": "WS",
+    "name": "萨摩亚",
+    "aliases": [
+      "萨摩亚",
+      "萨摩亚独立国",
+      "Samoa",
+      "Independent State of Samoa",
+      "WS",
+      "Malo Saʻoloto Tutoʻatasi o Sāmoa",
+      "Apia"
+    ],
+    "position": [
+      2.13,
+      49.433
+    ]
+  },
+  {
+    "code": "PT",
+    "name": "葡萄牙",
+    "aliases": [
+      "葡萄牙",
+      "葡萄牙共和国",
+      "Portugal",
+      "Portuguese Republic",
+      "PT",
+      "Portuguesa",
+      "República Portuguesa",
+      "Lisbon"
+    ],
+    "position": [
+      47.778,
+      28.2
+    ]
+  },
+  {
+    "code": "MN",
+    "name": "蒙古",
+    "aliases": [
+      "蒙古",
+      "Mongolia",
+      "MN",
+      "Ulan Bator"
+    ],
+    "position": [
+      79.167,
+      25.6
+    ]
+  },
+  {
+    "code": "MS",
+    "name": "蒙特塞拉特",
+    "aliases": [
+      "蒙特塞拉特",
+      "Montserrat",
+      "MS",
+      "Plymouth"
+    ],
+    "position": [
+      32.722,
+      37.3
+    ]
+  },
+  {
+    "code": "EH",
+    "name": "西撒哈拉",
+    "aliases": [
+      "西撒哈拉",
+      "阿拉伯撒哈拉民主共和国",
+      "Western Sahara",
+      "Sahrawi Arab Democratic Republic",
+      "EH",
+      "Taneẓroft Tutrimt",
+      "El Aaiún"
+    ],
+    "position": [
+      46.389,
+      34.2
+    ]
+  },
+  {
+    "code": "ES",
+    "name": "西班牙",
+    "aliases": [
+      "西班牙",
+      "西班牙王国",
+      "Spain",
+      "Kingdom of Spain",
+      "ES",
+      "Reino de España",
+      "Madrid"
+    ],
+    "position": [
+      48.889,
+      28.0
+    ]
+  },
+  {
+    "code": "NF",
+    "name": "诺福克岛",
+    "aliases": [
+      "诺福克岛",
+      "Norfolk Island",
+      "Territory of Norfolk Island",
+      "NF",
+      "Teratri of Norf'k Ailen",
+      "Kingston"
+    ],
+    "position": [
+      96.653,
+      55.613
+    ]
+  },
+  {
+    "code": "BJ",
+    "name": "贝宁",
+    "aliases": [
+      "贝宁",
+      "贝宁共和国",
+      "Benin",
+      "Republic of Benin",
+      "BJ",
+      "République du Bénin",
+      "Porto-Novo"
+    ],
+    "position": [
+      50.625,
+      40.2
+    ]
+  },
+  {
+    "code": "ZM",
+    "name": "赞比亚",
+    "aliases": [
+      "赞比亚",
+      "赞比亚共和国",
+      "Zambia",
+      "Republic of Zambia",
+      "ZM",
+      "Lusaka"
+    ],
+    "position": [
+      58.333,
+      50.0
+    ]
+  },
+  {
+    "code": "GQ",
+    "name": "赤道几内亚",
+    "aliases": [
+      "赤道几内亚",
+      "赤道几内亚共和国",
+      "Equatorial Guinea",
+      "Republic of Equatorial Guinea",
+      "GQ",
+      "República de Guinea Ecuatorial",
+      "République de Guinée équatoriale",
+      "República da Guiné Equatorial",
+      "Ciudad de la Paz"
+    ],
+    "position": [
+      52.778,
+      43.2
+    ]
+  },
+  {
+    "code": "HM",
+    "name": "赫德岛和麦当劳群岛",
+    "aliases": [
+      "赫德岛和麦当劳群岛",
+      "Heard Island and McDonald Islands",
+      "HM"
+    ],
+    "position": [
+      70.418,
+      65.233
+    ]
+  },
+  {
+    "code": "VN",
+    "name": "越南",
+    "aliases": [
+      "越南",
+      "越南社会主义共和国",
+      "Vietnam",
+      "Socialist Republic of Vietnam",
+      "VN",
+      "Cộng hòa Xã hội chủ nghĩa Việt Nam",
+      "Viet Nam",
+      "Hanoi"
+    ],
+    "position": [
+      79.954,
+      37.533
+    ]
+  },
+  {
+    "code": "AZ",
+    "name": "阿塞拜疆",
+    "aliases": [
+      "阿塞拜疆",
+      "阿塞拜疆共和国",
+      "Azerbaijan",
+      "Republic of Azerbaijan",
+      "AZ",
+      "Azərbaycan Respublikası",
+      "Baku"
+    ],
+    "position": [
+      63.194,
+      27.8
+    ]
+  },
+  {
+    "code": "AF",
+    "name": "阿富汗",
+    "aliases": [
+      "阿富汗",
+      "阿富汗伊斯兰共和国",
+      "Afghanistan",
+      "Islamic Republic of Afghanistan",
+      "AF",
+      "Afġānistān",
+      "Kabul"
+    ],
+    "position": [
+      68.056,
+      30.8
+    ]
+  },
+  {
+    "code": "DZ",
+    "name": "阿尔及利亚",
+    "aliases": [
+      "阿尔及利亚",
+      "阿尔及利亚人民民主共和国",
+      "Algeria",
+      "People's Democratic Republic of Algeria",
+      "DZ",
+      "Dzayer",
+      "Algérie",
+      "Algiers"
+    ],
+    "position": [
+      50.833,
+      32.8
+    ]
+  },
+  {
+    "code": "AL",
+    "name": "阿尔巴尼亚",
+    "aliases": [
+      "阿尔巴尼亚",
+      "阿尔巴尼亚共和国",
+      "Albania",
+      "Republic of Albania",
+      "AL",
+      "Shqipëri",
+      "Shqipëria",
+      "Shqipnia",
+      "Tirana"
+    ],
+    "position": [
+      55.556,
+      27.6
+    ]
+  },
+  {
+    "code": "AE",
+    "name": "阿拉伯联合酋长国",
+    "aliases": [
+      "阿拉伯联合酋长国",
+      "United Arab Emirates",
+      "AE",
+      "UAE",
+      "Emirates",
+      "Abu Dhabi"
+    ],
+    "position": [
+      65.0,
+      34.4
+    ]
+  },
+  {
+    "code": "OM",
+    "name": "阿曼",
+    "aliases": [
+      "阿曼",
+      "阿曼苏丹国",
+      "Oman",
+      "Sultanate of Oman",
+      "OM",
+      "Salṭanat ʻUmān",
+      "Muscat"
+    ],
+    "position": [
+      65.833,
+      35.6
+    ]
+  },
+  {
+    "code": "AR",
+    "name": "阿根廷",
+    "aliases": [
+      "阿根廷",
+      "阿根廷共和国",
+      "Argentina",
+      "Argentine Republic",
+      "AR",
+      "República Argentina",
+      "Buenos Aires"
+    ],
+    "position": [
+      32.222,
+      57.6
+    ]
+  },
+  {
+    "code": "AW",
+    "name": "阿鲁巴",
+    "aliases": [
+      "阿鲁巴",
+      "Aruba",
+      "AW",
+      "Oranjestad"
+    ],
+    "position": [
+      30.565,
+      39.0
+    ]
+  },
+  {
+    "code": "KR",
+    "name": "韩国",
+    "aliases": [
+      "韩国",
+      "首尔",
+      "韩方",
+      "大韩民国",
+      "South Korea",
+      "Republic of Korea",
+      "KR",
+      "Korea, Republic of",
+      "남한",
+      "남조선",
+      "Seoul"
+    ],
+    "position": [
+      85.417,
+      29.2
+    ]
+  },
+  {
+    "code": "MV",
+    "name": "马尔代夫",
+    "aliases": [
+      "马尔代夫",
+      "马尔代夫共和国",
+      "Maldives",
+      "Republic of the Maldives",
+      "MV",
+      "Maldive Islands",
+      "Dhivehi Raajjeyge Jumhooriyya",
+      "Malé"
+    ],
+    "position": [
+      70.278,
+      42.7
+    ]
+  },
+  {
+    "code": "IM",
+    "name": "马恩岛",
+    "aliases": [
+      "马恩岛",
+      "Isle of Man",
+      "IM",
+      "Ellan Vannin",
+      "Mann",
+      "Mannin",
+      "Douglas"
+    ],
+    "position": [
+      48.75,
+      22.3
+    ]
+  },
+  {
+    "code": "MW",
+    "name": "马拉维",
+    "aliases": [
+      "马拉维",
+      "马拉维共和国",
+      "Malawi",
+      "Republic of Malawi",
+      "MW",
+      "Lilongwe"
+    ],
+    "position": [
+      59.444,
+      49.4
+    ]
+  },
+  {
+    "code": "MQ",
+    "name": "马提尼克",
+    "aliases": [
+      "马提尼克",
+      "Martinique",
+      "MQ",
+      "Fort-de-France"
+    ],
+    "position": [
+      33.056,
+      38.133
+    ]
+  },
+  {
+    "code": "MY",
+    "name": "马来西亚",
+    "aliases": [
+      "马来西亚",
+      "Malaysia",
+      "MY",
+      "Kuala Lumpur"
+    ],
+    "position": [
+      81.25,
+      43.0
+    ]
+  },
+  {
+    "code": "YT",
+    "name": "马约特",
+    "aliases": [
+      "马约特",
+      "Mayotte",
+      "Department of Mayotte",
+      "YT",
+      "Département de Mayotte",
+      "Mamoudzou"
+    ],
+    "position": [
+      62.546,
+      49.133
+    ]
+  },
+  {
+    "code": "MH",
+    "name": "马绍尔群岛",
+    "aliases": [
+      "马绍尔群岛",
+      "马绍尔群岛共和国",
+      "Marshall Islands",
+      "Republic of the Marshall Islands",
+      "MH",
+      "Aolepān Aorōkin M̧ajeļ",
+      "Majuro"
+    ],
+    "position": [
+      96.667,
+      40.4
+    ]
+  },
+  {
+    "code": "MT",
+    "name": "马耳他",
+    "aliases": [
+      "马耳他",
+      "马耳他共和国",
+      "Malta",
+      "Republic of Malta",
+      "MT",
+      "Repubblika ta' Malta",
+      "Valletta"
+    ],
+    "position": [
+      53.993,
+      29.625
+    ]
+  },
+  {
+    "code": "MG",
+    "name": "马达加斯加",
+    "aliases": [
+      "马达加斯加",
+      "马达加斯加共和国",
+      "Madagascar",
+      "Republic of Madagascar",
+      "MG",
+      "Repoblikan'i Madagasikara",
+      "République de Madagascar",
+      "Antananarivo"
+    ],
+    "position": [
+      63.056,
+      52.0
+    ]
+  },
+  {
+    "code": "ML",
+    "name": "马里",
+    "aliases": [
+      "马里",
+      "马里共和国",
+      "Mali",
+      "Republic of Mali",
+      "ML",
+      "République du Mali",
+      "Bamako"
+    ],
+    "position": [
+      48.889,
+      37.2
+    ]
+  },
+  {
+    "code": "LB",
+    "name": "黎巴嫩",
+    "aliases": [
+      "黎巴嫩",
+      "黎巴嫩共和国",
+      "Lebanon",
+      "Lebanese Republic",
+      "LB",
+      "Al-Jumhūrīyah Al-Libnānīyah",
+      "Beirut"
+    ],
+    "position": [
+      59.954,
+      30.467
+    ]
+  },
+  {
+    "code": "ME",
+    "name": "黑山",
+    "aliases": [
+      "黑山",
+      "Montenegro",
+      "ME",
+      "Crna Gora",
+      "Podgorica"
+    ],
+    "position": [
+      55.361,
+      27.0
+    ]
+  }
+]

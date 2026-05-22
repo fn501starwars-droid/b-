@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+.env.local
+.auth
+.DS_Store
+*.db
+*.db-journal
+coverage
+dist

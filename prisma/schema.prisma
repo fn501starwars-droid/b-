@@ -1,0 +1,212 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Video {
+  id              String          @id @default(cuid())
+  platform        String
+  platformVideoId String
+  url             String          @unique
+  title           String?
+  author          String?
+  publishedAt     DateTime?
+  durationSeconds Int?
+  coverUrl        String?
+  videoType       String?
+  topicDirection  String?
+  titleStyle      String?
+  isHotTopic      Boolean         @default(false)
+  isSeries        Boolean         @default(false)
+  autoTags        String?
+  manualTags      String?
+  status          String          @default("正常")
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  snapshots       VideoSnapshot[]
+  crawlerJobs     CrawlerJob[]
+  alerts          Alert[]
+  groupMemberships VideoGroupMembership[]
+  atlasBindings   AtlasCountryVideo[]
+
+  @@unique([platform, platformVideoId])
+  @@index([platform, status])
+  @@index([publishedAt])
+}
+
+model VideoGroup {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  color       String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  memberships VideoGroupMembership[]
+
+  @@index([name])
+}
+
+model VideoGroupMembership {
+  id        String   @id @default(cuid())
+  videoId   String
+  groupId   String
+  createdAt DateTime @default(now())
+  video     Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  group     VideoGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([videoId, groupId])
+  @@index([videoId])
+  @@index([groupId])
+}
+
+model VideoSnapshot {
+  id               String   @id @default(cuid())
+  videoId          String
+  recordedAt       DateTime
+  views            Int?
+  likes            Int?
+  comments         Int?
+  shares           Int?
+  favorites        Int?
+  coins            Int?
+  danmaku          Int?
+  newFollowers     Int?
+  completionRate   Float?
+  averageWatchTime Float?
+  ctr              Float?
+  impressions      Int?
+  profileVisits    Int?
+  source           String
+  rawData          String?
+  createdAt        DateTime @default(now())
+  video            Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@index([videoId, recordedAt])
+}
+
+model FollowerSnapshot {
+  id         String   @id @default(cuid())
+  platform   String
+  accountId  String
+  accountUrl String
+  accountName String?
+  avatarUrl  String?
+  followers  Int
+  recordedAt DateTime
+  source     String
+  rawData    String?
+  createdAt  DateTime @default(now())
+
+  @@index([platform, accountId, recordedAt])
+}
+
+model PlatformAccount {
+  id            String    @id @default(cuid())
+  platform      String
+  accountName   String
+  accountUrl    String   @unique
+  accountId     String?
+  isActive      Boolean  @default(true)
+  lastCheckedAt DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([platform, isActive])
+}
+
+model CrawlerJob {
+  id           String    @id @default(cuid())
+  jobType      String
+  platform     String
+  targetUrl    String
+  videoId      String?
+  status       String
+  totalCount   Int       @default(0)
+  processedCount Int     @default(0)
+  successCount Int       @default(0)
+  skippedCount Int       @default(0)
+  failedCount  Int       @default(0)
+  scheduledAt  DateTime
+  startedAt    DateTime?
+  finishedAt   DateTime?
+  errorMessage String?
+  progressMessage String?
+  retryCount   Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  video        Video?    @relation(fields: [videoId], references: [id], onDelete: SetNull)
+
+  @@index([status, scheduledAt])
+  @@index([videoId])
+}
+
+model Alert {
+  id        String   @id @default(cuid())
+  videoId   String?
+  alertType String
+  title     String
+  message   String
+  level     String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  video     Video?   @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@index([isRead, createdAt])
+  @@index([videoId])
+}
+
+model Report {
+  id              String   @id @default(cuid())
+  reportType      String
+  periodStart     DateTime
+  periodEnd       DateTime
+  contentMarkdown String
+  createdAt       DateTime @default(now())
+
+  @@index([reportType, periodStart, periodEnd])
+}
+
+model DashboardSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AtlasCountry {
+  code         String              @id
+  name         String
+  aliases      String
+  svgElementId String?
+  positionX    Float?
+  positionY    Float?
+  sortOrder    Int                 @default(0)
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  videos       AtlasCountryVideo[]
+
+  @@index([sortOrder])
+  @@index([name])
+}
+
+model AtlasCountryVideo {
+  id          String       @id @default(cuid())
+  countryCode String
+  videoId     String
+  source      String
+  confidence  Float        @default(1)
+  isPrimary   Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  country     AtlasCountry @relation(fields: [countryCode], references: [code], onDelete: Cascade)
+  video       Video        @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([countryCode, videoId])
+  @@index([countryCode, isPrimary])
+  @@index([videoId])
+}

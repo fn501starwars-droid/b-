@@ -1,0 +1,10 @@
+#!/bin/zsh
+
+PROJECT_DIR="/Users/centaurus/Documents/数据看板"
+
+osascript <<APPLESCRIPT
+tell application "Terminal"
+  activate
+  do script "zsh '$PROJECT_DIR/scripts/start-dashboard.sh'"
+end tell
+APPLESCRIPT

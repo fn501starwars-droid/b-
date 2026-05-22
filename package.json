@@ -1,0 +1,42 @@
+{
+  "name": "bilibili-video-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "start:dashboard": "next start -H 127.0.0.1 -p 3000",
+    "lint": "next lint",
+    "prisma:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "worker": "tsx -r tsconfig-paths/register scripts/refresh-worker.ts",
+    "bilibili:login": "tsx -r tsconfig-paths/register scripts/bilibili-login-helper.ts",
+    "test": "vitest run",
+    "size": "du -sh . .next node_modules prisma 2>/dev/null || true",
+    "clean:cache": "rm -rf .next/cache",
+    "db:compact": "node scripts/compact-database.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "next": "^14.2.18",
+    "prisma": "^5.22.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.13.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.6",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.18",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "tsconfig-paths": "^4.2.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.5"
+  }
+}
